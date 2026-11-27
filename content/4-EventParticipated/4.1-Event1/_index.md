@@ -1,126 +1,67 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Summary Report: “Kickoff FCAJ Buildrathon 2026 (Season 01) & Talkshow: The Thinking Behind Building The Bot”
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+### Event Information
+
+- **Date & Time:** 09:00 – 12:00, Saturday, September 26, 2026
+- **Location:** AWS Vietnam Office, 26th Floor, Bitexco Financial Tower, Ho Chi Minh City
+- **Organizers:** AWS Study Group (First Cloud AI Journey) in partnership with CMC Global
+- **Role:** Attendee (Builder)
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Officially kick off **FCAJ Buildrathon 2026 (Season 01)** — a 6-month hands-on competition for the Cloud & AI builder community in Vietnam.
+- Share practical design thinking behind architecting and optimizing enterprise **AI Agents / Bots** via the talkshow *"The Thinking Behind Building The Bot"*.
+- Break down challenging real-world technical tests and engineering problems directly with industry experts.
+- Provide fast-track career networking and 1-on-1 mock interviews with CMC Global's engineering and HR teams.
 
 ### Speakers
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Mr. Bui Nhat Truong** – Technical Leader, CMC Global
+- **AWS Study Group (First Cloud AI Journey) Organizers** & CMC Global HR Team
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### 1. Buildrathon Kickoff (09:00 – 09:30)
+- Introduced the 6-month roadmap, competition guidelines, and the **"Pay It Forward"** community spirit to over **300 builders** packing the AWS Vietnam Office.
+- Shared guidance on identifying real business problems and building production-minded products on AWS Cloud & AI.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+#### 2. Talkshow “The Thinking Behind Building The Bot” (09:30 – 11:15)
+- **Practical AI Agent Mindset:** Establishing clean architectural foundations for a Bot/Agent instead of relying on brittle ad-hoc prompts.
+- **Enterprise Optimization:** Balancing accuracy, latency, token cost, and output reliability when bringing AI Agents into real business workflows.
+- **Technical Challenge Breakdown:** Walking through tough engineering test scenarios together with experts — emphasizing learning by building and confronting real edge cases.
 
-#### Transitioning to modern application architecture – Microservices
-
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
-
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
-
-#### Domain-Driven Design (DDD)
-
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
-
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+#### 3. Mock Interviews & Career Networking (11:15 – 12:00)
+- Direct 1-on-1 mock interviews and Q&A sessions with CMC Global HR and technical leaders.
+- Actionable feedback on portfolio expectations for Cloud, Full-stack, and AI engineering roles.
 
 ### Key Takeaways
 
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+- **Architecture before prompting:** Reliable AI systems require clear boundaries between context retrieval, tool execution, output validation, and cost budgets.
+- **Production vs. demo mindset:** Enterprise AI solutions must handle noisy real-world inputs, edge cases, and verifiable quality evaluation.
+- **Community leverage:** Engaging actively in AWS Study Group accelerates learning through peer feedback and mentorship.
 
 ### Applying to Work
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+- Applied an architecture-first approach to team **StartUp**'s **BrandTracker** project by formalizing 10 Architecture Decision Records (ADRs) prior to coding.
+- Designed **BrandTracker**'s AI pipeline with multi-layer noise filtering and verbatim evidence grounding (`EvidenceFirstExtraction`) rather than feeding raw unfiltered comments into LLMs.
+- Adopted disciplined documentation, automated testing, and demo readiness for OJT reviews and technical interviews.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Walking into the AWS Vietnam Office filled with 300+ passionate builders made this an unforgettable start to my OJT journey. Mr. Bui Nhat Truong's candid engineering insights during the talkshow gave both me and my **StartUp** teammates a strong boost of energy and clarity as we prepared to build our own Cloud + AI product.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+#### Some Event Photos
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+![Check-in at Kickoff FCAJ Buildrathon 2026 & Talkshow The Thinking Behind Building The Bot](/images/4-EventParticipated/4.1-Event1/event1-checkin.jpg)
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+![Group photo with FCAJ builders and community organizers](/images/4-EventParticipated/4.1-Event1/event1-group.jpg)
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+> Overall, **Kickoff FCAJ Buildrathon 2026 (Season 01)** set an inspiring tone for my internship, reinforcing practical AI Agent architecture thinking and connecting me with Vietnam's AWS builder community.

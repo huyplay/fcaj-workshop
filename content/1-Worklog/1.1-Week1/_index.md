@@ -1,57 +1,30 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-09-18
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 1 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Onboard to **First Cloud AI Journey (FCAJ)**, understand OJT guidelines, and align with the **Cloud / AI / DevOps / Data** learning track.
+* Form team **StartUp** (3 members), define member responsibilities, and establish GitHub collaboration workflows.
+* Master AWS fundamentals including IAM security, cost governance (AWS Budgets), and Amazon EC2 via both AWS Management Console and AWS CLI.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Attend FCAJ OJT orientation and review internship requirements (Worklog, Proposal, Blogs, Events, Workshop) <br> - Form team **StartUp** (3 members) and assign roles: <br>&emsp; + **Truong Dan Huy:** Team Leader / Full-stack (Cloud, Backend, DevOps, Data) <br>&emsp; + **Vuong Quoc Khanh:** Frontend <br>&emsp; + **Nguyen Huu Huy Hoang:** AI | 09/14/2026 | 09/14/2026 | FCAJ Onboarding Guide |
+| Tue | - Study AWS Global Infrastructure (Regions, Availability Zones, Edge Locations) and core service pillars: <br>&emsp; + Compute, Storage, Networking, Database <br>&emsp; + AI/ML (Amazon Bedrock), Security & DevOps <br> - Study the AWS Shared Responsibility Model | 09/15/2026 | 09/15/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Wed | - Learn AWS IAM fundamentals (Root account, IAM Users, Groups, Roles, Least-Privilege Policies) and billing controls <br> - **Practice:** <br>&emsp; + Create AWS account, enable Root MFA, and create an admin IAM user <br>&emsp; + Configure AWS Budgets & billing alerts <br>&emsp; + Install and configure AWS CLI locally | 09/16/2026 | 09/16/2026 | <https://cloudjourney.awsstudygroup.com/> <br> AWS IAM & CLI Docs |
+| Thu | - Learn Amazon EC2 fundamentals: <br>&emsp; + Instance types, AMIs, Key Pairs, Security Groups <br>&emsp; + EBS Volumes, Elastic IP, User Data, and remote access methods (SSH, SSM Session Manager) | 09/17/2026 | 09/17/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Fri | - **Practice:** <br>&emsp; + Launch an EC2 instance, configure Security Groups, and connect via SSH / Session Manager <br>&emsp; + Provision and attach an EBS volume, inspect resources with AWS CLI <br> - Hold team **StartUp** weekly sync to brainstorm OJT project directions | 09/18/2026 | 09/18/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
 ### Week 1 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Completed FCAJ onboarding and formed team **StartUp** with clearly defined responsibilities across Full-stack/Cloud, Frontend, and AI.
+* Properly secured the AWS account with MFA, IAM administrative access, and AWS Budgets cost alerts.
+* Installed and configured AWS CLI to inspect account details, regions, key pairs, and EC2 resources alongside the AWS Management Console.
+* Successfully provisioned and managed an EC2 instance with an attached EBS volume, applying proper Security Group rules and resource cleanup habits.
+* Aligned as a team to explore social conversation data mining combined with AI analysis and AWS Cloud infrastructure for our OJT project.

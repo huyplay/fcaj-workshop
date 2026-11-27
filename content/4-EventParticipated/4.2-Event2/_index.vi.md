@@ -1,125 +1,66 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-09-29
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Bài thu hoạch “AWS Cloud & AI Day 2026: HCMC Watch Party”
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+### Thông Tin Sự Kiện
+
+- **Thời gian:** Thứ 3 ngày 29/09/2026
+- **Địa điểm:** Văn phòng AWS Việt Nam, tầng 26, tòa nhà Bitexco Financial Tower, TP. Hồ Chí Minh
+- **Đơn vị tổ chức:** AWS Việt Nam & AWS Study Group (First Cloud AI Journey)
+- **Vai trò:** Người tham dự (Attendee)
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Kết nối cộng đồng Cloud & AI Builders tại TP.HCM (hơn 300 người tham dự) theo dõi trực tiếp chuỗi Keynote và phiên chia sẻ từ sự kiện **AWS Cloud & AI Day 2026** tổ chức tại Hà Nội.
+- Cập nhật xu hướng công nghệ trọng tâm của AWS năm 2026: **Agentic AI**, **Data Foundation** và chiến lược hiện đại hóa hạ tầng Cloud cho doanh nghiệp.
+- Tổ chức thảo luận trực tiếp ("bàn tròn kỹ thuật") cùng các Solution Architect và lập trình viên tại điểm cầu TP.HCM để mổ xẻ bài toán triển khai thực tế.
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Các lãnh đạo cấp cao và chuyên gia AWS** trình bày trực tiếp từ điểm cầu Keynote Hà Nội
+- **Các Solution Architect, kỹ sư và cộng đồng AWS Study Group** điều phối phiên thảo luận tại Văn phòng AWS TP.HCM
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### 1. Làn sóng Agentic AI trên AWS
+- Chuyển dịch từ các chatbot hỏi-đáp đơn thuần sang hệ thống **Agentic AI** có khả năng lập kế hoạch, gọi công cụ (tools), truy vấn dữ liệu doanh nghiệp và phối hợp nhiều bước tự động.
+- Nhấn mạnh vai trò của kiểm soát quyền hạn, khả năng kiểm chứng (auditability) và giữ con người trong vòng duyệt (human-in-the-loop) cho các nghiệp vụ quan trọng.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+#### 2. Bài toán nền tảng dữ liệu (Data Foundation)
+- AI chỉ mạnh khi dữ liệu đầu vào sạch, có nguồn gốc rõ ràng và được quản trị phân quyền chặt chẽ.
+- Các nguyên tắc xây dựng Data Foundation kết hợp cơ sở dữ liệu quan hệ (SQL) cho dữ liệu nghiệp vụ chuẩn hóa cùng kho lưu trữ đối tượng (Amazon S3) cho tệp tin/dữ liệu phi cấu trúc quy mô lớn.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
-
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
-
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
-
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+#### 3. Chiến lược hiện đại hóa Cloud & Thảo luận thực chiến tại chỗ
+- Trong các giờ nghỉ và phiên thảo luận tại điểm cầu TP.HCM, cộng đồng builder cùng các Solution Architect đã mổ xẻ hai câu hỏi thực tế nhất:
+  - **Làm sao đưa AI Agent từ bản thử nghiệm (PoC) vào vận hành production an toàn?**
+  - **Làm sao tối ưu chi phí Cloud & chi phí token AI** khi lưu lượng người dùng tăng?
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+- **Data Foundation là điều kiện tiên quyết của AI:** Trước khi chọn mô hình AI lớn hay phức tạp, phải xây dựng chuẩn dữ liệu sạch, lưu vết nguồn gốc (lineage) và cơ chế phân quyền rõ ràng.
+- **Tối ưu chi phí ngay từ khâu kiến trúc:** Cần phân tầng mô hình AI (dùng model nhỏ cho tác vụ phân loại/lọc, model lớn cho tổng hợp phức tạp), tái sử dụng kết quả hợp lệ (caching/reuse) và kiểm soát ngân sách chặt chẽ.
+- **Sức mạnh của thảo luận trực tiếp:** Tham gia Watch Party không chỉ để nghe Keynote mà còn để đặt câu hỏi, phản biện và mở rộng góc nhìn thực chiến cùng các anh chị Solution Architect.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- Định hướng kiến trúc dữ liệu cho **BrandTracker**: giữ SQL Server làm nguồn chuẩn (`system of record`) cho bằng chứng gốc, trạng thái kiểm duyệt và quyền workspace; thiết kế bổ sung Amazon S3 cho ảnh/file/báo cáo lớn.
+- Thiết kế cơ chế **AI Result Reuse** (tái sử dụng kết quả phân tích khi dữ liệu không đổi) và dự toán chi phí phân tầng Amazon Bedrock (90% Haiku + 10% Sonnet) để tối ưu ngân sách pilot cho nhóm **StartUp**.
+- Thảo luận ngay tại sự kiện cùng đồng đội **Vương Quốc Khánh (Frontend)** về định hướng sản phẩm và giao diện phân tích cho nhóm.
 
-### Trải nghiệm trong event
+### Trải Nghiệm Trong Sự Kiện
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+Watch Party tại Văn phòng AWS TP.HCM diễn ra rất chỉn chu, ấm cúng và đầy nhiệt huyết suốt cả ngày dài. Mình và bạn cùng nhóm **Vương Quốc Khánh** đã có dịp vừa theo dõi trọn vẹn các bài Keynote chất lượng từ Hà Nội, vừa giao lưu trực tiếp với hơn 300 anh em builder Sài Gòn về các kiến trúc AI & Cloud thực tiễn.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+
+![Check-in với thẻ tham dự AWS Cloud & AI Day 2026 tại Văn phòng AWS TP.HCM](/images/4-EventParticipated/4.2-Event2/event2-checkin.jpg)
+
+![Tham dự HCMC Watch Party cùng thành viên nhóm StartUp – Vương Quốc Khánh](/images/4-EventParticipated/4.2-Event2/event2-watchparty.jpg)
+
+> Sự kiện **AWS Cloud & AI Day 2026: HCMC Watch Party** đã củng cố nền tảng tư duy về **Data Foundation**, **Agentic AI** và tối ưu chi phí Cloud — những yếu tố trở thành xương sống cho dự án **BrandTracker** của nhóm mình.

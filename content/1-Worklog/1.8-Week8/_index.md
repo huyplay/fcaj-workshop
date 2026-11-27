@@ -1,57 +1,29 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-08
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Rebrand and restructure the repository cleanly into **BrandTracker** (`backend/`, `frontend/`, `infra/`, `docs/`), patch NuGet security advisories, and standardize local Docker + SQL Server 2022.
+* Deliver **Native CRM**, **Brand Identity + Collection Snapshots**, unified 5-module UI, and multi-tenant **Workspace Isolation (C01 / C02a / C02b)**.
+* Build the **2D/WebGL 3D Evidence Data Lab**, human-reviewed evidence handoff into AI synthesis, and **Source Governor** with full SQL/browser QC.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon–Tue | - **Practice:** Restructure and rebrand repository to **BrandTracker** (`backend/`, `frontend/`, `infra/`, `docs/`) while preserving migration and assembly compatibility <br> - Pin `System.Security.Cryptography.Pkcs` to `10.0.13` to resolve NuGet security advisories (GHSA-846f-f764-76mx) <br> - Set up local Docker stack (SQL Server 2022 + .NET API + healthchecks + isolated Data Protection volume) | 11/02/2026 | 11/03/2026 | `docs/operations/brandtracker-rename-migration.vi.md` <br> `docs/operations/local-macos.vi.md` |
+| Wed | - **Practice:** Implement **Native CRM** (`Brand`, `Case`, `Action`, `Evidence`, `Activity`) persisted in SQL per owner with optimistic concurrency & idempotency <br> - Implement **Brand Identity** (canonical names/aliases, explainable keyword matcher, query previews) and immutable **Collection Snapshots (`KW-06`)** for live workers | 11/04/2026 | 11/04/2026 | `docs/architecture/brandtracker-native-crm-qc-2026-11-07.vi.md` <br> `docs/architecture/brandtracker-brand-identity-qc-2026-11-07.vi.md` |
+| Thu–Fri | - Collaborate with **Vuong Quoc Khanh (Frontend)** to consolidate all 5 workspace modules (**Brands → Monitor & Collect → Feedback → Analysis → Issues & Actions**), unify loading/motion states (UI05), and rebuild the Brand Monitoring view (UI6) <br> - Author Playwright Chromium browser tests against live CRM API and SQL | 11/05/2026 | 11/06/2026 | `docs/architecture/brandtracker-ui-consolidation-qc-2026-11-07.vi.md` <br> `docs/architecture/brandtracker-enterprise-ui5-qc-2026-11-07.vi.md` |
+| Sat | - **Practice (11/07 – 31 commits):** Implement commercial **Workspace Isolation C01 & C02a**: <br>&emsp; + Provision default owner workspaces and serialize concurrent workspace edits <br>&emsp; + Enforce conversation access grants/admissions/revocation, restore audited legacy crawl access, and run native platform search inside Docker <br> - Verify **725/725 .NET/SQL tests passing** (0 skipped) | 11/07/2026 | 11/07/2026 | `docs/architecture/brandtracker-project-audit-2026-11-07.vi.md` <br> `docs/architecture/brandtracker-commercial-c01-qc-2026-11-07.vi.md` |
+| Sun | - **Practice (11/08 – 40 commits):** <br>&emsp; + Complete **Workspace C02b** for owned crawls and background AI jobs (isolating outputs and blocking AI upon revocation) <br>&emsp; + Collaborate with **Nguyen Huu Huy Hoang (AI)** on the **Evidence Data Lab (self-hosted WebGL 3D & 2D graph)**: persisted brand review labels, 3D search & camera navigation, pinned evidence handoff into scoped review & AI synthesis, and strict enforcement of `approved anchor citations` <br>&emsp; + Build **Source Governor** (durable SQL source cooldowns, operator health indicators) and native search observation provenance | 11/08/2026 | 11/08/2026 | `docs/architecture/brandtracker-commercial-c02b-analysis-qc-2026-11-08.vi.md` <br> `docs/architecture/brandtracker-evidence-lab-qc-2026-11-08.vi.md` <br> `docs/architecture/brandtracker-source-governor-qc-2026-11-08.vi.md` |
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Completed the clean **BrandTracker** rebrand and repo reorganization with zero NuGet security advisories and a reproducible local Docker + SQL Server 2022 stack.
+* Shipped core enterprise modules: **Native CRM**, **Brand Identity & Collection Snapshots**, **Workspace Isolation (C01/C02a/C02b)**, unified 5-module UI, and durable **Source Governor**.
+* Built the interactive **2D/WebGL 3D Evidence Data Lab** supporting persisted reviewer labels, evidence pinning, and hard enforcement that AI synthesis only cites approved snapshots.
+* Reached **792/792 passing .NET/SQL integration tests (0 skipped)** alongside real API/SQL browser verification.

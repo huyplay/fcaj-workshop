@@ -1,57 +1,30 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-09-26
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Master core AWS Networking, Storage, and Database services: **Amazon VPC**, **Amazon S3**, **Amazon RDS**, and Multi-AZ architecture design.
+* Learn containerization with **Docker**, Amazon ECR/ECS Fargate, and foundational CI/CD workflows with GitHub Actions.
+* Attend **Kickoff FCAJ Buildrathon 2026 (Season 01)** at the AWS Vietnam Office to gain practical insights into enterprise AI Agent architecture.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon | - Study **Amazon VPC** networking concepts: <br>&emsp; + CIDR blocks, Public/Private Subnets, Route Tables <br>&emsp; + Internet Gateway, NAT Gateway, Network ACL vs Security Groups <br>&emsp; + VPC Endpoints (Gateway Endpoint & Interface Endpoint / PrivateLink) | 09/21/2026 | 09/21/2026 | <https://cloudjourney.awsstudygroup.com/> <br> AWS VPC Documentation |
+| Tue | - **Practice:** <br>&emsp; + Design and provision a 2-AZ VPC with Public and Private Subnets <br>&emsp; + Configure Route Tables, IGW, NAT Gateway, and verify private outbound connectivity | 09/22/2026 | 09/22/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Wed | - Study **Amazon S3** (Bucket Policies, Block Public Access, Versioning, Lifecycle, KMS/SSE-S3 encryption) and **Amazon RDS** (Single-AZ vs Multi-AZ, Automated Backups) <br> - **Practice:** Create a private S3 bucket, test CLI upload/download, and launch a sandbox RDS instance | 09/23/2026 | 09/23/2026 | <https://cloudjourney.awsstudygroup.com/> <br> AWS S3 & RDS Docs |
+| Thu | - Study **Docker**, **Amazon ECR**, **Amazon ECS Fargate**, and **GitHub Actions** for automated packaging and delivery <br> - **Practice:** Author a Dockerfile and run local multi-container stacks with Docker Compose | 09/24/2026 | 09/24/2026 | AWS ECS Documentation <br> Docker Docs |
+| Fri | - Research Customer Pain Point Discovery workflows on social media data <br> - Analyze **GummySearch** as a reference platform (Audience Builder, Intent-Based AI Search, Noise Filtering) with team **StartUp** | 09/25/2026 | 09/25/2026 | Team StartUp Research Notes |
+| Sat | - **Event Participated:** **Kickoff FCAJ Buildrathon 2026 (Season 01)** at AWS Vietnam Office (300+ builders) <br> - Attend Talkshow **"The Thinking Behind Building The Bot"** with CMC Global: <br>&emsp; + Practical AI Agent architecture design and optimization in enterprise environments <br>&emsp; + Technical challenge breakdown with industry experts <br>&emsp; + Community networking with AWS Study Group and CMC Global HR team | 09/26/2026 | 09/26/2026 | FCAJ Buildrathon 2026 Kickoff – AWS Vietnam Office |
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Built a complete 2-AZ VPC architecture (Public/Private subnets, IGW, NAT Gateway, Security Groups) and understood how VPC Endpoints secure private traffic to S3 and Bedrock.
+* Gained hands-on familiarity with private S3 security, RDS Multi-AZ concepts, and local containerization via Docker Compose.
+* Completed a teardown of **GummySearch**, clarifying the core value proposition of noise filtering and evidence-backed customer pain point discovery.
+* Absorbed enterprise AI Agent design patterns from **Kickoff FCAJ Buildrathon 2026**, strengthening team **StartUp**'s technical direction.
