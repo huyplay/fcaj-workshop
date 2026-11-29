@@ -9,7 +9,7 @@ pre: " <b> 5.7. </b> "
 ### 1. Liên kết Mã nguồn, Tên miền Triển khai & Demo
 
 - **Mã nguồn dự án (GitHub):** [https://github.com/AwsStartup/brand-tracker](https://github.com/AwsStartup/brand-tracker)
-- **Tên miền triển khai mục tiêu (Cloudflare Option A):** `https://brandtracker.zill.vn` *(chứng chỉ SSL ACM đã ở trạng thái `ISSUED`; kết nối HTTPS trực tiếp tại AWS ALB đã xác minh `/health/ready` → `{"status":"ready"}` và `/` → `HTTP 200`; bước trỏ bản ghi `CNAME` công khai trên Cloudflare DNS hoàn tất lộ trình truy cập tên miền).*
+- **Tên miền triển khai mục tiêu (Cloudflare Option A):** `https://brandtracker.zill.vn` *(chứng chỉ SSL ACM đã ở trạng thái `ISSUED`. Kết nối HTTPS trực tiếp tại AWS ALB đã xác minh `/health/ready` → `{"status":"ready"}` và `/` → `HTTP 200`, và bước trỏ bản ghi `CNAME` công khai trên Cloudflare DNS hoàn tất lộ trình truy cập tên miền).*
 - **Video Demo sản phẩm:** *(Nhóm cập nhật link video quay màn hình demo luồng Thu thập → Phễu 5 tầng ONNX → Amazon Bedrock → Native CRM Kanban trước khi nộp trên FCAJ Portal).*
 
 ---

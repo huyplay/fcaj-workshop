@@ -25,7 +25,7 @@ In **Cloudflare Dashboard → `zill.vn` → DNS → Records → Add record**:
 
 Sign in as Admin and open **`/admin/cloud`** to wire and probe the runtime services:
 
-1. **Edge & Rate Limiting (`CloudFront CDN, AWS WAF & ALB Shield`):** Keep `X-Origin-Verify` disabled under `DNS only` or enable it after setting up the Cloudflare Transform Rule; raise `authPermitPerMinute` to `50–60` behind shared proxy edge IPs.
+1. **Edge & Rate Limiting (`CloudFront CDN, AWS WAF & ALB Shield`):** Keep `X-Origin-Verify` disabled under `DNS only` or enable it after setting up the Cloudflare Transform Rule, and raise `authPermitPerMinute` to `50–60` behind shared proxy edge IPs.
 2. **ECS Crawl Primary & Backup Cluster (`AWS Cloud Map`):**
    - Fetch the gateway API key from Secrets Manager:
      ```powershell

@@ -23,7 +23,7 @@ Nhiệm vụ xây dựng hệ thống hoàn chỉnh như **BrandTracker** trên 
 Chương trình mang lại cơ hội tiếp cận rất rộng cả về công nghệ lẫn kỹ năng nghề nghiệp: từ việc nắm vững cách phối hợp các dịch vụ AWS cốt lõi (ECS, RDS, S3, Bedrock, CloudFormation, CloudWatch) đến kỹ năng làm việc nhóm đa vai trò, viết blog kỹ thuật chia sẻ cộng đồng và học hỏi trực tiếp từ các diễn giả tại những buổi event chuyên sâu.
 
 **5. Văn hóa & tinh thần đồng đội**  
-Tinh thần **"Pay It Forward"** của cộng đồng FCAJ và **AWS Study Group** tạo nên văn hóa học tập rất cởi mở và tích cực. Thực tập sinh từ nhiều trường đại học và nhiều mảng chuyên môn khác nhau (AI, Cloud, An toàn thông tin...) luôn sẵn sàng chia sẻ kinh nghiệm; trong nội bộ nhóm **StartUp**, mọi người cũng giữ thái độ tôn trọng, phối hợp nghiêm túc và hỗ trợ nhau kịp thời.
+Tinh thần **"Pay It Forward"** của cộng đồng FCAJ và **AWS Study Group** tạo nên văn hóa học tập rất cởi mở và tích cực. Thực tập sinh từ nhiều trường đại học và nhiều mảng chuyên môn khác nhau (AI, Cloud, An toàn thông tin...) luôn sẵn sàng chia sẻ kinh nghiệm. Trong nội bộ nhóm **StartUp**, mọi người cũng giữ thái độ tôn trọng, phối hợp nghiêm túc và hỗ trợ nhau kịp thời.
 
 **6. Chính sách / điều kiện hỗ trợ thực tập sinh**  
 Chương trình tạo điều kiện thiết thực cho sinh viên được tiếp cận tài nguyên thực hành **AWS Free Tier / AWS Credits (`$100`)** để tự tay triển khai và theo dõi chi phí hạ tầng thật, tham gia các buổi workshop/talkshow tại văn phòng AWS Việt Nam, cùng lịch trình trao đổi linh hoạt giúp sinh viên cân đối tốt giữa việc học trên trường và thực hiện dự án OJT.
@@ -34,11 +34,11 @@ Chương trình tạo điều kiện thiết thực cho sinh viên được ti�
 
 - **Mức độ hài lòng chung:** **Rất hài lòng** với chương trình **First Cloud AI Journey (FCAJ)**.
 - **Điều hài lòng nhất trong thời gian thực tập:**  
-  Tinh thần và môi trường làm việc rất chuyên nghiệp; các anh chị luôn tạo điều kiện hỗ trợ nhưng vẫn quản lý, nhắc nhở sát sao để mỗi thực tập sinh ý thức rõ trách nhiệm cá nhân và làm việc đúng chuẩn mực của môi trường doanh nghiệp.
+  Tinh thần và môi trường làm việc rất chuyên nghiệp, các anh chị luôn tạo điều kiện hỗ trợ nhưng vẫn quản lý, nhắc nhở sát sao để mỗi thực tập sinh ý thức rõ trách nhiệm cá nhân và làm việc đúng chuẩn mực của môi trường doanh nghiệp.
 - **Điều chương trình cần cải thiện cho các thực tập sinh khóa sau:**  
   Cần tối ưu cơ chế xét duyệt đăng ký (**booking**) lên văn phòng học và tham gia sự kiện theo hướng kiểm soát kỹ hơn những bạn đã đủ điều kiện/số buổi trước đó để không duyệt chồng chéo. Thực tế cá nhân mình đã **booking hơn 20 lần** nhưng mới được duyệt **10 buổi** (trong đó có **6 buổi** lên công ty học và **4 buổi** tham dự event), nên nếu khâu lọc điều kiện booking được cân nhắc hợp lý hơn sẽ giúp sinh viên có thêm cơ hội học tập trực tiếp.
 - **Nếu giới thiệu cho bạn bè, bạn có khuyên họ tham gia thực tập tại FCAJ không? Vì sao?**  
-  **Có.** FCAJ là môi trường rất phù hợp để sinh viên học hỏi thực chiến, kết bạn và mở rộng giao lưu với nhiều bạn thuộc các chuyên ngành mới như **AI, An toàn thông tin**... cũng như sinh viên từ nhiều trường đại học khác nhau; đồng thời được cập nhật nhiều công nghệ mới và lắng nghe những góp ý, chia sẻ thực tế rất giá trị từ anh chị mentor và các diễn giả.
+  **Có.** FCAJ là môi trường rất phù hợp để sinh viên học hỏi thực chiến, kết bạn và mở rộng giao lưu với nhiều bạn thuộc các chuyên ngành mới như **AI, An toàn thông tin**... cũng như sinh viên từ nhiều trường đại học khác nhau, đồng thời được cập nhật nhiều công nghệ mới và lắng nghe những góp ý, chia sẻ thực tế rất giá trị từ anh chị mentor và các diễn giả.
 
 ---
 

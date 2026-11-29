@@ -87,7 +87,7 @@ Khi chọn Storage Class cần xét đồng thời giá lưu trữ, chi phí tru
 
 ![Minh họa S3 Versioning khi DELETE tạo Delete Marker thay vì xóa ngay các phiên bản cũ](/images/3-BlogsPosted/3.4-Blog4/s3-versioning-delete-marker.png)
 
-> **Lưu ý:** mỗi phiên bản cũ (*Noncurrent Version*) vẫn tính phí lưu trữ; nên kết hợp **S3 Versioning + S3 Lifecycle** để hết hạn phiên bản cũ định kỳ, và dùng thêm **S3 Object Lock / AWS Backup** khi cần chống xóa tuyệt đối.
+> **Lưu ý:** mỗi phiên bản cũ (*Noncurrent Version*) vẫn tính phí lưu trữ, vì vậy nên kết hợp **S3 Versioning + S3 Lifecycle** để hết hạn phiên bản cũ định kỳ, và dùng thêm **S3 Object Lock / AWS Backup** khi cần chống xóa tuyệt đối.
 
 ---
 

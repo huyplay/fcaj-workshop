@@ -49,7 +49,7 @@ pre: " <b> 4.2. </b> "
 
 ### Ứng Dụng Vào Công Việc
 
-- Định hướng kiến trúc dữ liệu cho **BrandTracker**: giữ SQL Server làm nguồn chuẩn (`system of record`) cho bằng chứng gốc, trạng thái kiểm duyệt và quyền workspace; thiết kế bổ sung Amazon S3 cho ảnh/file/báo cáo lớn.
+- Định hướng kiến trúc dữ liệu cho **BrandTracker**: giữ SQL Server làm nguồn chuẩn (`system of record`) cho bằng chứng gốc, trạng thái kiểm duyệt và quyền workspace, đồng thời thiết kế bổ sung Amazon S3 cho ảnh/file/báo cáo lớn.
 - Thiết kế cơ chế **AI Result Reuse** (tái sử dụng kết quả phân tích khi dữ liệu không đổi) và dự toán chi phí phân tầng Amazon Bedrock (90% Haiku + 10% Sonnet) để tối ưu ngân sách pilot cho nhóm **StartUp**.
 - Thảo luận ngay tại sự kiện cùng đồng đội **Vương Quốc Khánh (Frontend)** về định hướng sản phẩm và giao diện phân tích cho nhóm.
 

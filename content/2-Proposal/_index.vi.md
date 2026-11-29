@@ -51,14 +51,14 @@ Hệ thống được thiết kế theo mô hình **Modular Monolith** (ASP.NET 
 *Dịch vụ AWS sử dụng*
 
 - **Amazon Route 53 & AWS Certificate Manager (ACM):** Định tuyến tên miền và quản lý chứng chỉ TLS/HTTPS (CloudFront dùng chứng chỉ `us-east-1`, ALB dùng chứng chỉ regional `ap-southeast-1`).
-- **Amazon CloudFront & AWS WAF:** Phân phối nội dung tĩnh tốc độ cao, bảo vệ lớp biên khỏi tấn công web phổ biến; chuyển tiếp an toàn API/session cookie/CSRF (không cache nội dung cá nhân).
+- **Amazon CloudFront & AWS WAF:** Phân phối nội dung tĩnh tốc độ cao, bảo vệ lớp biên khỏi tấn công web phổ biến, đồng thời chuyển tiếp an toàn API/session cookie/CSRF (không cache nội dung cá nhân).
 - **Application Load Balancer (ALB):** Tiếp nhận lưu lượng HTTPS ở Public Subnets (2 AZ), kiểm tra sức khỏe `/health/ready` và điều phối tới ECS Fargate tasks qua target type IP.
-- **Amazon VPC, NAT Gateway & VPC Endpoints:** Cách ly hoàn toàn ứng dụng và database trong Private/DB Subnets trải 2 AZ; dùng **S3 Gateway Endpoint** và **Bedrock Runtime Interface Endpoint (PrivateLink)** giữ lưu lượng AWS nội bộ, còn NAT Gateway phục vụ kết nối outbound tới các nền tảng mạng xã hội.
-- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Lưu trữ OCI images theo digest bất biến trên ECR; chạy các dịch vụ API/Hangfire và cặp Crawl Gateway (Primary/Backup) không cần quản trị máy chủ EC2; phân giải DNS nội bộ `brandtracker.internal` qua AWS Cloud Map.
-- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS lưu trữ tập trung hội thoại chuẩn hóa, quyền workspace, CRM, retrieval trace và Hangfire queue với automated backups/PITR; Regional EFS Access Point (UID/GID 1654) chia sẻ Data Protection keyring đồng bộ giữa các API replica.
+- **Amazon VPC, NAT Gateway & VPC Endpoints:** Cách ly hoàn toàn ứng dụng và database trong Private/DB Subnets trải 2 AZ, dùng **S3 Gateway Endpoint** và **Bedrock Runtime Interface Endpoint (PrivateLink)** giữ lưu lượng AWS nội bộ, còn NAT Gateway phục vụ kết nối outbound tới các nền tảng mạng xã hội.
+- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Lưu trữ OCI images theo digest bất biến trên ECR, chạy các dịch vụ API/Hangfire cùng cặp Crawl Gateway (Primary/Backup) không cần quản trị máy chủ EC2, và phân giải DNS nội bộ `brandtracker.internal` qua AWS Cloud Map.
+- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS lưu trữ tập trung hội thoại chuẩn hóa, quyền workspace, CRM, retrieval trace và Hangfire queue với automated backups/PITR. Regional EFS Access Point (UID/GID 1654) chia sẻ Data Protection keyring đồng bộ giữa các API replica.
 - **Amazon S3:** Lưu trữ riêng tư (Block Public Access) cho ảnh/tệp đính kèm bài viết, payload nén, báo cáo JSON/CSV/PDF và log kiểm toán.
 - **Amazon Bedrock:** Cung cấp tầng suy luận LLM qua **Converse API** (phân tầng model Claude Haiku / Sonnet) phục vụ trích xuất vấn đề, kiểm tra trích dẫn và tổng hợp khuyến nghị.
-- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Tách bạch execution role, task role (dùng ECS Container Credentials tạm thời), migration principal và GitHub Actions OIDC deploy role; mã hóa và tiêm thông tin bí mật tập trung; ghi vết kiểm toán toàn bộ control plane.
+- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Tách bạch execution role, task role (dùng ECS Container Credentials tạm thời), migration principal và GitHub Actions OIDC deploy role, mã hóa và tiêm thông tin bí mật tập trung, đồng thời ghi vết kiểm toán toàn bộ control plane.
 - **Amazon CloudWatch, Amazon SNS, AWS Budgets & CloudFormation:** Thu gom log/metrics/alarm, gửi cảnh báo vận hành qua SNS, theo dõi ngân sách qua Budgets và quản trị toàn bộ hạ tầng bằng Infrastructure as Code (`infra/aws/cloudformation-commercial.yaml`).
 
 *Thiết kế thành phần*
@@ -66,7 +66,7 @@ Hệ thống được thiết kế theo mô hình **Modular Monolith** (ASP.NET 
 - **Giao diện Web & Quản trị (Presentation Layer):** Ứng dụng 5 phân hệ hợp nhất (*Thương hiệu → Theo dõi & thu thập → Phản hồi → Phân tích → Vấn đề & hành động*), **Evidence Data Lab 2D/WebGL 3D** và **Admin Dashboard** (11 trang B2B xây dựng bằng React 19 + Twenty UI 2.56.0).
 - **Tầng Điều phối & Bảo mật API (`TopProblem.Api`):** Xác thực session/cookie, bảo vệ CSRF, kiểm soát hạn mức quota, idempotency key, phân quyền **Workspace C01/C02** và hàng đợi nền Hangfire SQL.
 - **Tầng Thu thập & Dự phòng (`SourceCollector`, `ThreadCollector`, `CrawlGatewayRouter`):** Kết hợp adapter native 5 mạng xã hội với cổng HTTP/process dự phòng (**Agent Reach** & **Public Crawl**), bảo vệ bằng `CrawlExecutionLease`, `SourceGovernor` cooldown và `Fenced Crawl Recovery`.
-- **Tầng Lưu trữ Dữ liệu (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server giữ dữ liệu chuẩn hóa, phiên bản nội dung (`ContentVersions`), quyền và CRM; S3 đảm nhận lưu trữ tệp tin và đối soát vòng đời xóa/suppression đồng bộ.
+- **Tầng Lưu trữ Dữ liệu (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server giữ dữ liệu chuẩn hóa, phiên bản nội dung (`ContentVersions`), quyền và CRM, còn S3 đảm nhận lưu trữ tệp tin và đối soát vòng đời xóa/suppression đồng bộ.
 - **Tầng Phân tích AI & Đánh giá (`EvidenceFirstExtraction`, `ResearchSynthesisProvider`, `SqlExactVectorStore`):** Tìm kiếm lai lexical + vector, trích xuất theo JSON schema, xác thực trích dẫn nguyên văn bằng mã nguồn, chống prompt injection và ghi `Provider Call Journal`.
 - **Tầng CRM Native (`CrmService`, `CrmIntakes`):** Quản lý vòng đời *Brand → Case → Action → Evidence → Activity → Resolution* có kiểm soát phiên bản (`revision`), tự động ẩn trích dẫn nếu nguồn gốc bị sửa/xóa/thu hồi quyền.
 
@@ -104,7 +104,7 @@ Dự án được triển khai bài bản qua 4 giai đoạn xuyên suốt kỳ 
 
 ### 6. Ước tính ngân sách
 
-Dự toán được lập từ đơn giá chính thức **AWS Price List tại region Singapore (`ap-southeast-1`)** cho **720 giờ/tháng**, giả định mức tải pilot **100 lượt tìm kiếm + 100 lượt phân tích AI/ngày** (On-Demand, chưa trừ Free Tier/credits; nguồn đối chiếu chi tiết tại `docs/operations/aws-pilot-cost-2026-11-17.json`).
+Dự toán được lập từ đơn giá chính thức **AWS Price List tại region Singapore (`ap-southeast-1`)** cho **720 giờ/tháng**, giả định mức tải pilot **100 lượt tìm kiếm + 100 lượt phân tích AI/ngày** (On-Demand, chưa trừ Free Tier/credits, nguồn đối chiếu chi tiết tại `docs/operations/aws-pilot-cost-2026-11-17.json`).
 
 *So sánh chi phí hạ tầng AWS theo 3 kịch bản (USD/tháng, chưa tính AI)*
 
@@ -143,7 +143,7 @@ Dự toán được lập từ đơn giá chính thức **AWS Price List tại r
 | Rủi ro | Mức ảnh hưởng | Xác suất |
 | --- | --- | --- |
 | Nền tảng mạng xã hội chặn truy cập (CAPTCHA, 429, yêu cầu đăng nhập) làm giảm độ phủ thu thập | Cao | Cao |
-| Chi phí token AI hoặc hạ tầng Cloud tăng đột biến; chạm trần 10 GB của SQL Server Express | Cao | Trung bình |
+| Chi phí token AI hoặc hạ tầng Cloud tăng đột biến, chạm trần 10 GB của SQL Server Express | Cao | Trung bình |
 | AI suy diễn sai (hallucination) hoặc bị prompt injection từ bình luận mạng xã hội | Cao | Trung bình |
 | Lỗi triển khai/migration database hoặc rò rỉ quyền dữ liệu giữa các workspace/tài khoản | Cao | Thấp |
 
@@ -157,7 +157,7 @@ Dự toán được lập từ đơn giá chính thức **AWS Price List tại r
 *Kế hoạch dự phòng*
 
 - **Khi nguồn thu thập tự động bị chặn:** Hệ thống tự động dừng an toàn ở trạng thái `Partial`, bảo toàn dữ liệu đã thu được và cho phép người vận hành nhập thủ công danh sách URL (TXT/Excel) hoặc chạy lại sau khi hết thời gian cooldown.
-- **Khi triển khai hoặc migration gặp sự cố:** Script `scripts/ecs_rollout.py` chạy tác vụ `--migrate` độc lập trước khi cập nhật service; nếu lỗi sẽ tự động rollback về task definition revision ổn định trước đó.
+- **Khi triển khai hoặc migration gặp sự cố:** Script `scripts/ecs_rollout.py` chạy tác vụ `--migrate` độc lập trước khi cập nhật service. Nếu lỗi sẽ tự động rollback về task definition revision ổn định trước đó.
 - **Khi sự cố dữ liệu nghiêm trọng:** Cô lập traffic ghi, khôi phục RDS từ automated snapshot/PITR kết hợp khôi phục EFS keyring vào database độc lập, đối soát quyền và tính toàn vẹn trước khi chuyển đổi (cutover). Trong giai đoạn pilot, AI và cổng thanh toán mặc định ở trạng thái đóng cho tới khi vượt qua các cổng nghiệm thu staging (`STG-01`, `DR-01`, `AI-01`).
 
 ### 8. Kết quả kỳ vọng

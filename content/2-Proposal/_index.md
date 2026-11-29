@@ -50,15 +50,15 @@ BrandTracker is architected as a **Modular Monolith** (ASP.NET Core 10 + EF Core
 
 #### AWS Services Used
 
-- **Amazon Route 53 & AWS Certificate Manager (ACM):** DNS routing and TLS certificate management (`us-east-1` certificate for CloudFront; regional `ap-southeast-1` certificate for ALB).
-- **Amazon CloudFront & AWS WAF:** Edge static asset caching and web application firewall protection; passes authenticated API traffic, cookies, and CSRF headers without caching private responses.
+- **Amazon Route 53 & AWS Certificate Manager (ACM):** DNS routing and TLS certificate management (`us-east-1` certificate for CloudFront, regional `ap-southeast-1` certificate for ALB).
+- **Amazon CloudFront & AWS WAF:** Edge static asset caching and web application firewall protection, passing authenticated API traffic, cookies, and CSRF headers without caching private responses.
 - **Application Load Balancer (ALB):** Internet-facing HTTPS entry point across 2 Public Subnets routing to IP-mode ECS Fargate targets with `/health/ready` readiness checks.
-- **Amazon VPC, NAT Gateway & VPC Endpoints:** Isolates application and database tiers in Private/DB Subnets across 2 AZs; **S3 Gateway Endpoint** and **Bedrock Runtime Interface Endpoint (PrivateLink)** keep AWS traffic private while per-AZ NAT Gateways handle external social/search egress.
-- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Stores immutable digest-pinned images in ECR; runs serverless API/Hangfire tasks and Primary/Backup Crawl Gateways without managing EC2 hosts; provides private service discovery (`brandtracker.internal`) via Cloud Map.
-- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS persists canonical conversations, workspace grants, CRM workflows, retrieval traces, and Hangfire jobs with automated backups/PITR; Regional EFS Access Point (UID/GID 1654) shares the ASP.NET Data Protection keyring across replicas.
+- **Amazon VPC, NAT Gateway & VPC Endpoints:** Isolates application and database tiers in Private/DB Subnets across 2 AZs. **S3 Gateway Endpoint** and **Bedrock Runtime Interface Endpoint (PrivateLink)** keep AWS traffic private while per-AZ NAT Gateways handle external social/search egress.
+- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Stores immutable digest-pinned images in ECR, runs serverless API/Hangfire tasks and Primary/Backup Crawl Gateways without managing EC2 hosts, and provides private service discovery (`brandtracker.internal`) via Cloud Map.
+- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS persists canonical conversations, workspace grants, CRM workflows, retrieval traces, and Hangfire jobs with automated backups/PITR, while a Regional EFS Access Point (UID/GID 1654) shares the ASP.NET Data Protection keyring across replicas.
 - **Amazon S3:** Private storage (Block Public Access enabled) for post images/attachments, compressed crawl artifacts, JSON/CSV/PDF exports, and audit logs.
 - **Amazon Bedrock:** Provides managed LLM inference via the **Converse API** (tiered Claude Haiku / Sonnet models) for structured problem extraction, quote validation, and synthesis.
-- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Least-privilege separation across execution role, task role (temporary ECS Container Credentials), migration principal, and GitHub Actions OIDC deploy role; centralized secret injection, KMS encryption, and control-plane auditing.
+- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Least-privilege separation across execution role, task role (temporary ECS Container Credentials), migration principal, and GitHub Actions OIDC deploy role, alongside centralized secret injection, KMS encryption, and control-plane auditing.
 - **Amazon CloudWatch, Amazon SNS, AWS Budgets & CloudFormation:** Centralized logs, metrics, alarms, SNS operational alerts, cost threshold tracking, and full Infrastructure as Code (`infra/aws/cloudformation-commercial.yaml`).
 
 #### Component Design
@@ -66,7 +66,7 @@ BrandTracker is architected as a **Modular Monolith** (ASP.NET Core 10 + EF Core
 - **Web & Admin Presentation Layer:** Unified 5-module workspace (*Brands → Monitor & Collect → Feedback → Analysis → Issues & Actions*), **2D/WebGL 3D Evidence Data Lab**, and an 11-page B2B **Admin Dashboard** built with React 19 + Twenty UI 2.56.0.
 - **API & Orchestration Layer (`TopProblem.Api`):** Cookie/session authentication, CSRF protection, quota enforcement, idempotency keys, **Workspace C01/C02** access boundaries, and Hangfire SQL background scheduling.
 - **Ingestion & Failover Layer (`SourceCollector`, `ThreadCollector`, `CrawlGatewayRouter`):** Combines 5-platform native adapters with fallback HTTP/process gateways (**Agent Reach** & **Public Crawl**), guarded by `CrawlExecutionLease`, `SourceGovernor` cooldowns, and `Fenced Crawl Recovery`.
-- **Canonical Storage & Artifact Layer (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server stores canonical evidence, content versions, grants, and CRM records; S3 handles media/exports with synchronized purge and lifecycle governance.
+- **Canonical Storage & Artifact Layer (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server stores canonical evidence, content versions, grants, and CRM records, while S3 handles media/exports with synchronized purge and lifecycle governance.
 - **Evidence-Grounded AI & Evaluation Layer (`EvidenceFirstExtraction`, `ResearchSynthesisProvider`, `SqlExactVectorStore`):** Hybrid lexical + vector retrieval, JSON schema extraction, code-level verbatim span verification, prompt-injection isolation, and `Provider Call Journal` accounting.
 - **Native CRM Layer (`CrmService`, `CrmIntakes`):** Manages *Brand → Case → Action → Evidence → Activity → Resolution* with optimistic revision control and automatic quote hiding when source records are modified, deleted, or revoked.
 
@@ -104,7 +104,7 @@ The project follows 4 structured engineering phases across the 12-week OJT semes
 
 ### 6. Budget Estimation
 
-Estimates are derived from official **AWS Price List tariffs for Singapore (`ap-southeast-1`)** at **720 hours/month**, modeled for a pilot workload of **100 searches + 100 AI workflows/day** (On-Demand pricing, excluding Free Tier/credits; detailed breakdown in `docs/operations/aws-pilot-cost-2026-11-17.json`).
+Estimates are derived from official **AWS Price List tariffs for Singapore (`ap-southeast-1`)** at **720 hours/month**, modeled for a pilot workload of **100 searches + 100 AI workflows/day** (On-Demand pricing, excluding Free Tier/credits. Detailed breakdown in `docs/operations/aws-pilot-cost-2026-11-17.json`).
 
 #### AWS Infrastructure Cost Comparison (USD/month, excluding AI)
 

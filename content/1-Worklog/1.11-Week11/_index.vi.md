@@ -10,7 +10,7 @@ pre: " <b> 1.11. </b> "
 
 * Triển khai gói nâng cấp thương mại (`feat/commercial-v1`), **Audit phát hành (27/11)** khắc phục triệt để các lỗi **P0/P1** về IaC, ECS Rollout, AWS Container Credentials và Crawler.
 * Hoàn thiện kiến trúc sản phẩm hai giao diện **Metronic Demo 10** (`v8.2.0` Web Product + `v9.5.0` Admin Portal), tích hợp **ONNX INT8 Sentiment Sidecar**, **Phễu lọc 5 tầng Pre-AI**, **1-Click Quick Insight**, **Amazon Bedrock Converse + Guardrails**, **OAuth 2.0 PKCE** và **Trung tâm điều hành 15 dịch vụ AWS (`/admin/cloud`)**.
-* **Thực hành Deploy BrandTracker lên AWS (`ap-southeast-1`)**: cấp chứng chỉ ACM (`brandtracker.zill.vn`), đẩy 4 image lên Amazon ECR, triển khai stack **CloudFormation `brandtracker-staging`**, chạy migration/bootstrap trên VPC và xác minh toàn bộ ECS Fargate Services + ALB HTTPS `/health/ready` hoạt động thành công; đồng thời hoàn thiện **Mục 5 – Workshop** cho báo cáo FCAJ.
+* **Thực hành Deploy BrandTracker lên AWS (`ap-southeast-1`)**: cấp chứng chỉ ACM (`brandtracker.zill.vn`), đẩy 4 image lên Amazon ECR, triển khai stack **CloudFormation `brandtracker-staging`**, chạy migration/bootstrap trên VPC và xác minh toàn bộ ECS Fargate Services + ALB HTTPS `/health/ready` hoạt động thành công, đồng thời hoàn thiện **Mục 5 – Workshop** cho báo cáo FCAJ.
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |

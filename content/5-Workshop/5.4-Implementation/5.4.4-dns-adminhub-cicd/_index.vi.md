@@ -25,7 +25,7 @@ Mở **Cloudflare Dashboard → domain `zill.vn` → DNS → Records → Add rec
 
 Đăng nhập tài khoản Admin, truy cập **`/admin/cloud`** để hoàn tất cấu hình runtime cho 15 dịch vụ tích hợp:
 
-1. **Bảo mật biên & Rate Limit (`CloudFront CDN, AWS WAF & ALB Shield`):** Giữ `X-Origin-Verify` tắt khi dùng DNS-only hoặc bật khi đã cấu hình Transform Rule; nâng `authPermitPerMinute` lên `50–60` nếu đi qua proxy dùng chung IP edge.
+1. **Bảo mật biên & Rate Limit (`CloudFront CDN, AWS WAF & ALB Shield`):** Giữ `X-Origin-Verify` tắt khi dùng DNS-only hoặc bật khi đã cấu hình Transform Rule, và nâng `authPermitPerMinute` lên `50–60` nếu đi qua proxy dùng chung IP edge.
 2. **Kết nối Cụm ECS Crawl Primary & Backup (`AWS Cloud Map`):**
    - Lấy Bearer Token trong Secrets Manager:
      ```powershell

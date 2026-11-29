@@ -25,7 +25,7 @@ pre: " <b> 5.2. </b> "
 | **Docker Desktop** | Engine running (Buildx) | Build & push 4 container image (`web`, `worker`, `sentiment`, `crawl-gateway`) |
 | **.NET SDK** | `10.0.x` | Build, kiểm thử `BrandTracker.slnx` và phát hành local |
 | **Node.js & npm** | `24.x` (hoặc `>= 20`) | Kiểm thử TypeScript/esbuild cho Web Product & Admin Portal (`Metronic v9.5.0`) |
-| **Python & `cfn-lint`** | Python `3.12` + `cfn-lint==1.60.1` | Kiểm tra cú pháp & rule AWS CloudFormation trước khi deploy; chạy test `ecs_rollout.py` |
+| **Python & `cfn-lint`** | Python `3.12` + `cfn-lint==1.60.1` | Kiểm tra cú pháp & rule AWS CloudFormation trước khi deploy, chạy test `ecs_rollout.py` |
 | **Git & PowerShell** | Git `>= 2.40`, PowerShell `7+` | Quản lý mã nguồn và thực thi các khối lệnh tự động |
 
 Kiểm tra nhanh công cụ trên PowerShell trước khi bắt đầu:

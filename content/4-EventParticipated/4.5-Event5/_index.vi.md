@@ -49,7 +49,7 @@ pre: " <b> 4.5. </b> "
 #### 4. Kiến trúc triển khai Production trên AWS (AWS Architecture)
 - Mô hình triển khai chuẩn Multi-AZ cho ứng dụng **Strands Agent**:
   - **CI/CD & Container:** Dev đẩy image lên **Amazon ECR** → **Amazon ECS trên AWS Fargate** chạy trong **Private Subnets trải đều 2 Availability Zones**.
-  - **Networking & Edge:** **Internet Gateway** + **Application Load Balancer (ALB)** ở lớp công khai; mỗi AZ có **NAT Gateway** riêng cho kết nối ra dịch vụ ngoài (**Tavily** cho tìm kiếm web, **LangFuse** cho AI observability/tracing).
+  - **Networking & Edge:** **Internet Gateway** + **Application Load Balancer (ALB)** ở lớp công khai, mỗi AZ có **NAT Gateway** riêng cho kết nối ra dịch vụ ngoài (**Tavily** cho tìm kiếm web, **LangFuse** cho AI observability/tracing).
   - **AI, Storage & Observability:** kết nối trực tiếp **Amazon Bedrock**, **Amazon DynamoDB** và **Amazon CloudWatch**.
   - **Security & Cost Optimization:** tách rõ cụm bảo mật (**AWS IAM**, **AWS Secrets Manager**) và quản trị chi phí (**AWS Cost Explorer**, **AWS Budgets**).
 

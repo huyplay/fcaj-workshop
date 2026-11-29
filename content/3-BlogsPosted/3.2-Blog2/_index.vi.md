@@ -47,10 +47,10 @@ Trong bài toán tổng hợp và phân tích phản hồi mạng xã hội như
 
 ### 3. Lưu ý kỹ thuật & đánh đổi khi chọn giải pháp
 
-- **Chi phí:** AWS công bố S3 Vectors có thể giảm chi phí lưu trữ và truy vấn vector tới **90%** so với một số giải pháp vector chuyên dụng (đây là mức tối đa theo công bố của AWS; chi phí thực tế phụ thuộc vào dung lượng dữ liệu, tần suất truy vấn và yêu cầu latency).
+- **Chi phí:** AWS công bố S3 Vectors có thể giảm chi phí lưu trữ và truy vấn vector tới **90%** so với một số giải pháp vector chuyên dụng (đây là mức tối đa theo công bố của AWS, còn chi phí thực tế phụ thuộc vào dung lượng dữ liệu, tần suất truy vấn và yêu cầu latency).
 - **Yêu cầu cấu hình Index:** Tính năng Hybrid Search yêu cầu vector index được tạo ở chế độ **`ENHANCED`**.
-- **Giới hạn tích hợp hiện tại:** Nếu dùng S3 Vectors thông qua **Bedrock Knowledge Bases**, tích hợp đó hiện vẫn giới hạn ở chế độ *semantic-only*; để khai thác Hybrid Search cần gọi trực tiếp API `QueryVectors`.
-- **So sánh lựa chọn kiến trúc:** S3 Vectors chưa thay thế hoàn toàn `pgvector`, `Qdrant` hay `OpenSearch` đối với các workload cần truy vấn độ trễ cực thấp, QPS rất cao hoặc bộ lọc/aggregation phức tạp; nhưng rất hợp cho các hệ thống RAG, AI Agent và phân tích dữ liệu khối lượng lớn muốn tối ưu chi phí vận hành.
+- **Giới hạn tích hợp hiện tại:** Nếu dùng S3 Vectors thông qua **Bedrock Knowledge Bases**, tích hợp đó hiện vẫn giới hạn ở chế độ *semantic-only*, nên để khai thác Hybrid Search cần gọi trực tiếp API `QueryVectors`.
+- **So sánh lựa chọn kiến trúc:** S3 Vectors chưa thay thế hoàn toàn `pgvector`, `Qdrant` hay `OpenSearch` đối với các workload cần truy vấn độ trễ cực thấp, QPS rất cao hoặc bộ lọc/aggregation phức tạp, nhưng rất hợp cho các hệ thống RAG, AI Agent và phân tích dữ liệu khối lượng lớn muốn tối ưu chi phí vận hành.
 
 ---
 

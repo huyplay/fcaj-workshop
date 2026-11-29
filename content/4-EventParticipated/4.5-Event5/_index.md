@@ -49,7 +49,7 @@ pre: " <b> 4.5. </b> "
 #### 4. Production AWS Architecture for AI Agents
 - Presented a full 2-AZ production blueprint for **Strands Agent**:
   - **CI/CD & Compute:** Developers push images to **Amazon ECR** → **Amazon ECS on AWS Fargate** running **Strands Agent** tasks in **Private Subnets across 2 Availability Zones**.
-  - **Networking & External Tools:** **Internet Gateway** + **ALB** at the edge; per-AZ **NAT Gateways** handling outbound calls to external services (**Tavily** search, **LangFuse** observability/tracing).
+  - **Networking & External Tools:** **Internet Gateway** + **ALB** at the edge, with per-AZ **NAT Gateways** handling outbound calls to external services (**Tavily** search, **LangFuse** observability/tracing).
   - **Core AWS Services:** integrates with **Amazon Bedrock**, **Amazon DynamoDB**, and **Amazon CloudWatch**.
   - **Security & Cost Governance:** dedicated **Security** (**AWS IAM**, **AWS Secrets Manager**) and **Cost Optimization** (**AWS Cost Explorer**, **AWS Budgets**) control blocks.
 

@@ -43,7 +43,7 @@ Hệ thống tách biệt luồng tương tác nhanh của người dùng trên 
    - Yêu cầu nghiên cứu đi qua lớp kiểm tra ownership, Workspace C01/C02, `Idempotency-Key` và hạn mức quota.
    - `CrawlGatewayRouter` ưu tiên gọi native adapter (Playwright Chromium / API), tự động chuyển qua cổng HTTP **Crawl Primary** (`http://crawl-primary.brandtracker.internal:8091/v1/execute`) hoặc **Crawl Backup** qua **AWS Cloud Map**, kèm `SourceGovernor` cooldown và **Fenced Crawl Recovery**.
 2. **Phễu Lọc Đa Tầng Pre-AI & Sidecar ONNX INT8 (`0 token` trả phí):**
-   - **Tầng 1 (SignalFilter):** Loại bỏ chấm hóng, spam giveaway, bình luận chỉ có link/emoji/affiliate; xử lý cả thân bài đăng gốc (`post.Title + post.Body`) lẫn cây bình luận.
+   - **Tầng 1 (SignalFilter):** Loại bỏ chấm hóng, spam giveaway, bình luận chỉ có link/emoji/affiliate, xử lý cả thân bài đăng gốc (`post.Title + post.Body`) lẫn cây bình luận.
    - **Tầng 2 (Entity & Exclusion Rules):** Khớp hồ sơ nhận diện thương hiệu (`BrandIdentityProfile`) và loại trừ tên trùng theo danh sách `Exclusions`.
    - **Tầng 3 (Semantic Deduplication):** Gom nhóm các bình luận gần trùng ngữ nghĩa (`cosine >= 0.93`) để tránh đốt token lặp lại.
    - **Tầng 4 (Local ONNX INT8 Sentiment Sidecar `127.0.0.1:5192`):** Chấm cảm xúc 2 cực tính (`Vietnamese-Sentiment-visobert` + `twitter-roberta`) kèm phát hiện câu khen-chê đan xen (`Mixed`) và **11 mẫu vấn đề ABSA (`PostIssueDiagnostics`)** + **Playbook 3 giai đoạn**.
@@ -60,5 +60,5 @@ Hệ thống tách biệt luồng tương tác nhanh của người dùng trên 
 ![Luồng CI/CD GitHub OIDC, giám sát CloudWatch/Budgets và phục hồi dữ liệu](/images/5-Workshop/architecture/04-cicd-observability-recovery.png)
 
 - **CI/CD Gate trước khi chạm AWS:** Mọi thay đổi trên nhánh `main` chạy qua 2 cổng kiểm định bắt buộc (`quality-build.yml` + `sql-regression.yml` dùng SQL Server 2022 container thật) trước khi GitHub Actions xin token ngắn hạn qua **IAM OIDC**, build 4 image theo SHA-256 digest đẩy lên **ECR** và gọi **`scripts/ecs_rollout.py`**.
-- **Rollout có `--migrate` Gate & Auto-Rollback:** Script đăng ký task definition mới, chạy Fargate one-shot `--migrate` kiểm tra `exitCode == 0`, cập nhật service `web` & `worker`, chờ ổn định; nếu bất kỳ bước nào lỗi sẽ tự động rollback về revision ổn định trước đó và ghi biên nhận `ecs-release.json`.
+- **Rollout có `--migrate` Gate & Auto-Rollback:** Script đăng ký task definition mới, chạy Fargate one-shot `--migrate` kiểm tra `exitCode == 0`, cập nhật service `web` & `worker`, chờ ổn định. Nếu bất kỳ bước nào lỗi sẽ tự động rollback về revision ổn định trước đó và ghi biên nhận `ecs-release.json`.
 - **Giám sát & Phục hồi:** Log tập trung về CloudWatch `/ecs/brandtracker-<env>` (retention 30 ngày), CloudWatch Alarms (ALB `5xx >= 10`, `UnHealthyHostCount >= 1`) + AWS Budgets (`80%` và `100%`) bắn thông báo về **Amazon SNS**, kết hợp automated backups/PITR của RDS và **AWS CloudTrail** lưu bucket riêng retention 365 ngày.

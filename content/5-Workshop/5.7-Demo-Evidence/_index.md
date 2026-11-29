@@ -9,7 +9,7 @@ pre: " <b> 5.7. </b> "
 ### 1. Source Repository, Target Domain & Demo Links
 
 - **Source Code Repository (GitHub):** [https://github.com/AwsStartup/brand-tracker](https://github.com/AwsStartup/brand-tracker)
-- **Target Custom Domain (Cloudflare Option A):** `https://brandtracker.zill.vn` *(ACM SSL certificate is `ISSUED`; direct HTTPS checks against the AWS ALB returned `{"status":"ready"}` on `/health/ready` and `HTTP 200` on `/`; final public Cloudflare `CNAME` record activation completes external DNS cutover).*
+- **Target Custom Domain (Cloudflare Option A):** `https://brandtracker.zill.vn` *(ACM SSL certificate is `ISSUED`. Direct HTTPS checks against the AWS ALB returned `{"status":"ready"}` on `/health/ready` and `HTTP 200` on `/`, and final public Cloudflare `CNAME` record activation completes external DNS cutover).*
 - **Demo Walkthrough Video:** *(Slot reserved for the team's final recorded walkthrough covering Multi-Platform Collection → 5-Layer ONNX Filter → Amazon Bedrock Extraction → Native CRM Kanban prior to FCAJ Portal submission).*
 
 ---

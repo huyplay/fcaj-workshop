@@ -47,9 +47,9 @@ For a social listening and brand intelligence platform like **BrandTracker**:
 
 ### 3. Engineering Caveats & Selection Trade-offs
 
-- **Cost Profile:** AWS states that S3 Vectors can reduce vector storage and query costs by up to **90%** compared to specialized vector databases (this is AWS's maximum figure; actual savings depend on data volume, query rate, and latency targets).
+- **Cost Profile:** AWS states that S3 Vectors can reduce vector storage and query costs by up to **90%** compared to specialized vector databases (this is AWS's maximum figure, and actual savings depend on data volume, query rate, and latency targets).
 - **Index Mode Requirement:** Hybrid Search requires the S3 Vectors index to be provisioned in **`ENHANCED`** mode.
-- **Direct API vs. Bedrock Knowledge Bases:** Integration through Bedrock Knowledge Bases currently remains *semantic-only*; unlocking Hybrid Search requires calling the `QueryVectors` API directly.
+- **Direct API vs. Bedrock Knowledge Bases:** Integration through Bedrock Knowledge Bases currently remains *semantic-only*, so unlocking Hybrid Search requires calling the `QueryVectors` API directly.
 - **When to Keep Specialized Engines:** S3 Vectors does not universally replace `pgvector`, `Qdrant`, or `OpenSearch` for ultra-low-latency, high-QPS, or complex filtering/aggregation workloads—but it is a compelling default for cost-sensitive, high-volume RAG and AI Agent workloads.
 
 ---

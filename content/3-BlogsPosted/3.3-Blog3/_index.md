@@ -52,7 +52,7 @@ In addition, **Public IPv4 addresses** and unattached **Elastic IPs** should alw
 4. Under **Group by → Dimension**, choose **`Usage type`**.
 5. Inspect each usage type to identify the active underlying resource.
 
-In my billing review, Cost Explorer confirmed **`EC2-Other`** accounted for October's `$4.80` total; narrowing further by **Usage type** isolates which exact resource (EBS volume, snapshot, or gateway) triggered it.
+In my billing review, Cost Explorer confirmed **`EC2-Other`** accounted for October's `$4.80` total. Narrowing further by **Usage type** isolates which exact resource (EBS volume, snapshot, or gateway) triggered it.
 
 ---
 

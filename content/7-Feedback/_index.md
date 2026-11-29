@@ -36,7 +36,7 @@ The program offered valuable practical enablers for students—including **AWS F
 - **What did you find most satisfying during the internship?**  
   The professional work ethic and supportive environment: organizers consistently facilitated our learning while actively keeping accountability and reminders in place so interns developed genuine workplace responsibility.
 - **What should the program improve for future interns?**  
-  Review the office and event **booking approval process** so candidates who have already met attendance eligibility do not crowd out new bookings. For context, I submitted over **20 booking requests** during the term and was approved for **10 sessions** (**6 study sessions** at the office and **4 events**); better filtering of already-eligible applicants would distribute seats more fairly.
+  Review the office and event **booking approval process** so candidates who have already met attendance eligibility do not crowd out new bookings. For context, I submitted over **20 booking requests** during the term and was approved for **10 sessions** (**6 study sessions** at the office and **4 events**), so better filtering of already-eligible applicants would distribute seats more fairly.
 - **Would you recommend FCAJ to friends? Why or why not?**  
   **Yes.** It is an ideal environment to learn through hands-on building, make friends, and network across emerging fields like **AI and Information Security** with peers from different universities—while gaining exposure to modern AWS technologies and direct feedback from experienced mentors and guest speakers.
 
