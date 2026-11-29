@@ -32,4 +32,4 @@ Nhật ký công việc dưới đây ghi lại chi tiết tiến độ học t�
 
 **Tuần 10 (16/11 – 20/11/2026):** [Tích hợp Agent Reach & Public Crawl, thiết kế kiến trúc AWS 2 AZ + S3 + dự toán Bedrock & nối luồng Phản hồi sang CRM](1.10-week10/)
 
-**Tuần 11 (23/11 – 27/11/2026):** [Nâng cấp Commercial Platform, hoàn thiện CloudFormation + ECS Rollout + AWS Container Credentials & Audit phát hành (974/974 tests)](1.11-week11/)
+**Tuần 11 (23/11 – 29/11/2026):** [Nâng cấp Commercial Platform, Audit phát hành (974/974 tests), hoàn thiện Metronic + ONNX + Bedrock & Deploy thành công lên AWS (`brandtracker-staging`)](1.11-week11/)

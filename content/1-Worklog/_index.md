@@ -32,4 +32,4 @@ This worklog documents my weekly learning progress, AWS hands-on labs, participa
 
 **Week 10 (11/16 – 11/20/2026):** [Agent Reach & Public Crawl integration, 2-AZ AWS Architecture + S3 + Bedrock cost modeling & Reviewed Feedback → CRM intake](1.10-week10/)
 
-**Week 11 (11/23 – 11/27/2026):** [Commercial Platform upgrade, CloudFormation + ECS Rollout + AWS Container Credentials & Release Audit (974/974 tests)](1.11-week11/)
+**Week 11 (11/23 – 11/29/2026):** [Commercial Platform upgrade, Release Audit (974/974 tests), Metronic + ONNX + Bedrock & Live AWS Deployment (`brandtracker-staging`)](1.11-week11/)
