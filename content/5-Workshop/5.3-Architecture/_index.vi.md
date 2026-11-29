@@ -12,8 +12,6 @@ Kiến trúc triển khai của **BrandTracker** tại region **`ap-southeast-1`
 
 ![Kiến trúc triển khai AWS 2 AZ của BrandTracker](/images/5-Workshop/architecture/brandtracker-aws-architecture.png)
 
-![Tổng quan triển khai hệ thống BrandTracker trên AWS](/images/5-Workshop/architecture/01-aws-deployment-overview.png)
-
 ---
 
 ### 2. Phân tách Mạng, Định danh & Ranh giới Bảo mật (Network & Security Boundaries)

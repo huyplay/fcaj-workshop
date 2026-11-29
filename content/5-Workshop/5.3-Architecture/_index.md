@@ -12,8 +12,6 @@ pre: " <b> 5.3. </b> "
 
 ![BrandTracker 2-AZ AWS Deployment Architecture](/images/5-Workshop/architecture/brandtracker-aws-architecture.png)
 
-![BrandTracker AWS Deployment Overview](/images/5-Workshop/architecture/01-aws-deployment-overview.png)
-
 ---
 
 ### 2. Network Segmentation, Identity & Security Boundaries
