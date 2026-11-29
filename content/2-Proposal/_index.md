@@ -42,33 +42,44 @@ Rather than stopping at superficial sentiment charts, BrandTracker executes a di
 
 ### 3. Solution Architecture
 
-BrandTracker is architected as a **Modular Monolith** (ASP.NET Core 10 + EF Core + SQL Server + Hangfire) packaged into Linux containers on **Amazon ECS Fargate** across **2 Availability Zones** inside a private VPC, backed by **Amazon RDS for SQL Server (Multi-AZ)** as the canonical system of record, private **Amazon S3** for post media and report exports, and **Amazon Bedrock** accessed via PrivateLink VPC Endpoints.
+BrandTracker is architected as a **Modular Monolith** (ASP.NET Core 10 + EF Core + SQL Server + Hangfire) packaged into containerized services on **Amazon ECS Fargate**—separating **`web` (`:8080`)**, **`worker` (+ ONNX sidecar `:5192`)**, and **`crawl-primary` / `crawl-backup` (`:8091`)** inside private VPC subnets, backed by **Amazon RDS for SQL Server** as the system of record, private **Amazon S3** for media and snapshots, and **Amazon Bedrock** for grounded AI synthesis.
 
 ![BrandTracker AWS 2-AZ Deployment Architecture](/images/2-Proposal/brandtracker-aws-architecture.png)
 
-![BrandTracker Application, Crawl Failover & Evidence Pipeline](/images/2-Proposal/brandtracker-data-evidence-pipeline.png)
+![BrandTracker Runtime Flow, 5-Layer Pre-AI Filter & Evidence Pipeline](/images/2-Proposal/brandtracker-data-evidence-pipeline.png)
+
+#### End-to-End 8-Step Runtime & Evidence Flow (Diagram 2)
+
+1. **Step 1 (`BrandTracker UI → ECS Web :8080`):** Operators interact over HTTPS with cookie authentication, CSRF protection, quota enforcement, and **Workspace (`C01/C02`)** ownership validation.
+2. **Step 2 (`ECS Web → ECS Worker`):** Ingestion and analysis requests are enqueued in Hangfire SQL storage so **ECS Worker** (5 cron schedules) executes background pipelines asynchronously.
+3. **Step 3 (`ECS Worker → Crawl Router / Cloud Map → Crawl Gateways`):** `CrawlGatewayRouter` tries native adapters first and fails over via **AWS Cloud Map** to **Crawl Primary / Backup (`:8091`)**, reaching public social platforms through NAT Gateways.
+4. **Step 4 (`Layers 1–2 Filter → Layer 3 Dedupe → Layer 4 ONNX Sidecar :5192`):** Raw feedback traverses the **5-Layer Pre-AI Cascade (`0 paid tokens`)**—spam/noise & homonym exclusion filters (Layers 1–2), semantic deduplication at `cosine >= 0.93` (Layer 3), and bilingual sentiment + 11 ABSA archetypes on the local **ONNX INT8 sidecar `127.0.0.1:5192`** (Layer 4).
+5. **Step 5 (`Layer 4 → Layer 5 Amazon Bedrock`):** Only high-signal candidates proceed to **Amazon Bedrock** (**Converse API + Bedrock Guardrails + Amazon Titan Embeddings V2**) for grounded synthesis.
+6. **Step 6 (`Bedrock ↔ Evidence Lab 2D/3D`):** Reviewers inspect candidate spans in **Evidence Lab (2D/3D)**, pin quotes, and rely on backend verification mapping every `EvidenceSpan` back to its canonical `ContentVersion`.
+7. **Step 7 (`Evidence Lab → Native Kanban CRM`):** Operators promote verified findings via **1-Click** into **Native Kanban CRM** (*Case → Action → Resolution*).
+8. **Step 8 (`Persistence & Media`):** Canonical content, derived AI analytics, and CRM audit tables persist in **RDS SQL Server**, while media and snapshots reside in private **Amazon S3**.
 
 #### AWS Services Used
 
-- **Amazon Route 53 & AWS Certificate Manager (ACM):** DNS routing and TLS certificate management (`us-east-1` certificate for CloudFront, regional `ap-southeast-1` certificate for ALB).
-- **Amazon CloudFront & AWS WAF:** Edge static asset caching and web application firewall protection, passing authenticated API traffic, cookies, and CSRF headers without caching private responses.
+- **Amazon Route 53 / Cloudflare DNS & AWS Certificate Manager (ACM):** Domain routing (`brandtracker.zill.vn`) and TLS certificate management (`us-east-1` certificate for CloudFront, regional `ap-southeast-1` certificate for ALB).
+- **Amazon CloudFront & AWS WAFv2:** Edge static asset caching and web application firewall protection, forwarding authenticated traffic, cookies, and CSRF headers while bypassing cache on `/api` and `/admin`.
 - **Application Load Balancer (ALB):** Internet-facing HTTPS entry point across 2 Public Subnets routing to IP-mode ECS Fargate targets with `/health/ready` readiness checks.
 - **Amazon VPC, NAT Gateway & VPC Endpoints:** Isolates application and database tiers in Private/DB Subnets across 2 AZs. **S3 Gateway Endpoint** and **Bedrock Runtime Interface Endpoint (PrivateLink)** keep AWS traffic private while per-AZ NAT Gateways handle external social/search egress.
-- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Stores immutable digest-pinned images in ECR, runs serverless API/Hangfire tasks and Primary/Backup Crawl Gateways without managing EC2 hosts, and provides private service discovery (`brandtracker.internal`) via Cloud Map.
-- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS persists canonical conversations, workspace grants, CRM workflows, retrieval traces, and Hangfire jobs with automated backups/PITR, while a Regional EFS Access Point (UID/GID 1654) shares the ASP.NET Data Protection keyring across replicas.
-- **Amazon S3:** Private storage (Block Public Access enabled) for post images/attachments, compressed crawl artifacts, JSON/CSV/PDF exports, and audit logs.
-- **Amazon Bedrock:** Provides managed LLM inference via the **Converse API** (tiered Claude Haiku / Sonnet models) for structured problem extraction, quote validation, and synthesis.
-- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Least-privilege separation across execution role, task role (temporary ECS Container Credentials), migration principal, and GitHub Actions OIDC deploy role, alongside centralized secret injection, KMS encryption, and control-plane auditing.
+- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Stores 4 SHA-256 digest-pinned images (`web`, `worker`, `sentiment`, `crawl-gateway`) in ECR, runs serverless Web, Worker (+ ONNX `:5192`), and Crawl Primary/Backup (`:8091`) tasks with zero EC2 management, and provides private DNS discovery (`brandtracker.internal`) via Cloud Map.
+- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS persists canonical conversations, workspace grants, CRM workflows, derived traces, and Hangfire jobs with automated backups/PITR, while a Regional EFS Access Point (UID/GID 1654) shares the ASP.NET Data Protection keyring across replicas.
+- **Amazon S3:** Private storage (Block Public Access enabled) for post images/attachments, compressed artifacts, report snapshots, and audit logs.
+- **Amazon Bedrock:** Provides managed LLM inference and embeddings (**Converse API**, **Bedrock Guardrails**, and **Amazon Titan Embeddings V2**) with model tiering for structured extraction and synthesis.
+- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Least-privilege separation across execution role, task role (temporary ECS Container Credentials), migration principal, and GitHub Actions OIDC deploy role, alongside 4 KMS-encrypted secrets and control-plane auditing.
 - **Amazon CloudWatch, Amazon SNS, AWS Budgets & CloudFormation:** Centralized logs, metrics, alarms, SNS operational alerts, cost threshold tracking, and full Infrastructure as Code (`infra/aws/cloudformation-commercial.yaml`).
 
 #### Component Design
 
-- **Web & Admin Presentation Layer:** Unified 5-module workspace (*Brands → Monitor & Collect → Feedback → Analysis → Issues & Actions*), **2D/WebGL 3D Evidence Data Lab**, and an 11-page B2B **Admin Dashboard** built with React 19 + Twenty UI 2.56.0.
-- **API & Orchestration Layer (`TopProblem.Api`):** Cookie/session authentication, CSRF protection, quota enforcement, idempotency keys, **Workspace C01/C02** access boundaries, and Hangfire SQL background scheduling.
-- **Ingestion & Failover Layer (`SourceCollector`, `ThreadCollector`, `CrawlGatewayRouter`):** Combines 5-platform native adapters with fallback HTTP/process gateways (**Agent Reach** & **Public Crawl**), guarded by `CrawlExecutionLease`, `SourceGovernor` cooldowns, and `Fenced Crawl Recovery`.
-- **Canonical Storage & Artifact Layer (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server stores canonical evidence, content versions, grants, and CRM records, while S3 handles media/exports with synchronized purge and lifecycle governance.
-- **Evidence-Grounded AI & Evaluation Layer (`EvidenceFirstExtraction`, `ResearchSynthesisProvider`, `SqlExactVectorStore`):** Hybrid lexical + vector retrieval, JSON schema extraction, code-level verbatim span verification, prompt-injection isolation, and `Provider Call Journal` accounting.
-- **Native CRM Layer (`CrmService`, `CrmIntakes`):** Manages *Brand → Case → Action → Evidence → Activity → Resolution* with optimistic revision control and automatic quote hiding when source records are modified, deleted, or revoked.
+- **Web & Admin Presentation Layer:** Unified 5-module workspace (*Brands → Monitor & Collect → Feedback → Analysis → Issues & Actions*), **2D/WebGL 3D Evidence Data Lab**, **Native Kanban CRM**, and **Admin Service Hub** (React 19 + Twenty UI 2.56.0 + live 15-service AWS probe console).
+- **API & Auth Layer (`ECS Web :8080` / `TopProblem.Api`):** Cookie/session authentication, CSRF protection, quota enforcement, idempotency keys, and **Workspace C01/C02** tenant boundaries.
+- **Ingestion & Failover Layer (`ECS Worker` + `CrawlGatewayRouter` + `Crawl Primary/Backup :8091`):** Hangfire SQL queues (5 cron schedules) combining 5-platform native adapters with **AWS Cloud Map**-discovered HTTP gateways, guarded by `CrawlExecutionLease`, `SourceGovernor` cooldowns, and `Fenced Crawl Recovery`.
+- **5-Layer Pre-AI Filter & ONNX Sidecar (`Layers 1–4`):** Executes deterministic **SignalFilter & Brand Exclusions (L1–L2)** → **Semantic Deduplication `cosine >= 0.93` (L3)** → **Local ONNX INT8 Sentiment Sidecar `127.0.0.1:5192`** for two-polarity scoring + **11 ABSA issue archetypes** (L4) at `0 paid tokens`.
+- **Evidence-Grounded AI Layer (`Layer 5 · Amazon Bedrock`):** Calls **Bedrock Converse API + Guardrails + Titan Embeddings V2**, validates verbatim `EvidenceSpan` anchors against canonical `ContentVersion` records in SQL Server, and logs `Provider Call Journal` accounting.
+- **Persistence & Native CRM Layer (`RDS SQL Server` + `Amazon S3` + `CrmService`):** SQL Server stores `Canonical Content`, `Derived Store`, and `CRM Tables`, while S3 manages media/snapshots. CRM tracks *Case → Action → Resolution* with automatic quote hiding when source records are modified, deleted, or revoked.
 
 ### 4. Technical Implementation
 
@@ -79,14 +90,14 @@ The project follows 4 structured engineering phases across the 12-week OJT semes
 1. **Phase 1 — Research, Architecture Decisions & MVP Foundation (Weeks 1–4):** Master AWS fundamentals (IAM, VPC, EC2, S3, RDS, Docker/ECS), study GummySearch and 5 academic papers (CHI 2026, ACL Findings 2026, ACM TOIS 2026), lock **10 ADRs**, and build the 5-platform crawler MVP with Vietnamese/teencode normalization, semantic indexing (307/307 records), and Recall/nDCG evaluation.
 2. **Phase 2 — Enterprise Workflows, Native CRM & 3D Data Lab (Weeks 5–8):** Deliver Topic Follow, AI Result Reuse, Vietnamese quality evaluation suite (62 Python tests), **BrandTracker** rebrand, **Native CRM**, **Brand Identity + Collection Snapshots**, **Workspace C01/C02a/C02b** isolation, **2D/WebGL 3D Evidence Data Lab**, and **Source Governor** (792 passing .NET/SQL tests).
 3. **Phase 3 — Operations, 2-AZ AWS Architecture & CRM Intake (Weeks 9–10):** Migrate Admin to React 19 + Twenty UI 2.56, ship **Fenced Crawl Recovery** and **Comment Quality Scoring**, integrate **Agent Reach v1.6.1** & **Public Crawl**, close the **Reviewed Feedback → CRM Intake** loop (961 tests), and deliver 2-AZ AWS architecture diagrams, SQL/S3 storage design, and AWS + Bedrock cost modeling.
-4. **Phase 4 — Commercial Readiness, AWS IaC/CI-CD & Release Audit (Weeks 11–12):** Complete commercial upgrade (`feat/commercial-v1`), **AWS CloudFormation** template (0 `cfn-lint` errors for `ap-southeast-1`), automated ECS Fargate rollout/rollback script (`scripts/ecs_rollout.py`), **AWS Container Credentials (ECS Task Role)** support, full Release Audit passing **974/974 .NET/SQL Release tests (0 skipped)** + live canary, and Workshop documentation.
+4. **Phase 4 — Commercial Readiness, ONNX Sidecar, AWS IaC/CI-CD & Staging Deploy (Weeks 11–12):** Complete commercial upgrade (`feat/commercial-v1`), integrate **Local ONNX INT8 Sentiment Sidecar (`127.0.0.1:5192`) + 11 ABSA archetypes**, **AWS CloudFormation** template (0 `cfn-lint` errors for `ap-southeast-1`), 4-repo ECR + automated ECS rollout (`scripts/ecs_rollout.py`), deploy the live `brandtracker-staging` stack (4/4 ECS services + RDS SQL + EFS + `ISSUED` ACM cert + Bedrock Converse/Guardrails), pass **974/974 .NET/SQL Release tests (0 skipped)**, and deliver Workshop documentation.
 
 #### Technical Requirements
 
-- **Backend & Database:** .NET SDK 10, ASP.NET Core Minimal API, Entity Framework Core (43 migrations, 75 tables), SQL Server 2019/2022 (or Amazon RDS for SQL Server), Hangfire SQL storage.
-- **Frontend & UI Testing:** HTML/CSS/Vanilla JS, D3/ECharts/WebGL 3D (Evidence Lab), React 19 + TypeScript + `twenty-ui` 2.56 + esbuild (Admin Dashboard), Playwright Chromium (42 Node UI tests).
-- **AI, Search & Ingestion:** Vietnamese/teencode normalization, hybrid Full-Text + Exact Vector search (RRF), Python evaluation suite (62 tests), multi-platform adapters with isolated Python venvs for Agent Reach / crawl SDKs, Amazon Bedrock Converse API integration layer.
-- **Cloud & DevOps:** Multi-stage Dockerfiles (web/worker/gateway), AWS CloudFormation (`cfn-lint`), GitHub Actions + OIDC, digest-pinned ECS Fargate deployment with dedicated `--migrate` task, AWS SDK Container Credentials.
+- **Backend & Database:** .NET SDK 10, ASP.NET Core Minimal API, Entity Framework Core (43 migrations, 75 tables), SQL Server 2019/2022 (or Amazon RDS for SQL Server with `global-bundle.pem` TLS trust), Hangfire SQL storage.
+- **Frontend & UI Testing:** HTML/CSS/Vanilla JS, D3/ECharts/WebGL 3D (Evidence Lab), React 19 + TypeScript + `twenty-ui` 2.56 + esbuild (Admin Dashboard & 15-service AWS Service Hub), Playwright Chromium (42 Node UI tests).
+- **AI, Search & Ingestion:** 5-Layer Pre-AI Cascade (`SignalFilter`, `Identity Exclusions`, `Cosine >= 0.93 Dedupe`, **Local ONNX INT8 Sidecar `:5192`**, **Amazon Bedrock Converse + Guardrails + Titan Embeddings V2**), Python evaluation suite (62 tests), native social adapters & failover gateways (`crawl-primary` / `crawl-backup` `:8091`).
+- **Cloud & DevOps:** 4 multi-stage Dockerfiles (`web`, `worker`, `sentiment`, `crawl-gateway`), AWS CloudFormation (`cfn-lint`), GitHub Actions + OIDC, digest-pinned ECS Fargate deployment with dedicated `--migrate` task, AWS SDK Container Credentials.
 
 ### 5. Timeline & Milestones
 
@@ -98,9 +109,9 @@ The project follows 4 structured engineering phases across the 12-week OJT semes
   - **BrandTracker** rebrand, Native CRM, Brand Identity, Workspace Isolation (C01/C02), 2D/3D Evidence Data Lab, and Source Governor (792 passing .NET/SQL tests).
 - **Month 3 (Weeks 9–12 · 11/09 – 12/14/2026):**
   - React 19 + Twenty UI Admin Dashboard, Fenced Crawl Recovery, Strands Agents & Bedrock AgentCore Workshop (11/14).
-  - Agent Reach/Public Crawl integration, Reviewed Feedback → CRM Intake (961 tests), 2-AZ AWS architecture diagrams + Bedrock/S3 modeling, CloudFormation (`cfn-lint` 0 errors), ECS rollout & Container Credentials, Release Audit (**974/974 tests**, 11/27), and final Workshop/OJT report delivery.
+  - Agent Reach/Public Crawl integration, Reviewed Feedback → CRM Intake (961 tests), 2-AZ AWS architecture diagrams + Bedrock/S3 modeling, CloudFormation (`cfn-lint` 0 errors), separated `ECS Web`/`ECS Worker` + ONNX INT8 sidecar (`:5192`), live `brandtracker-staging` rollout (`4/4` ECS services, ACM `ISSUED`), Release Audit (**974/974 tests**, 11/27), and final Workshop/OJT report delivery.
 - **Post-Internship (Expansion Phase):**
-  - AWS staging acceptance (`STG-01`), disaster recovery drill (`DR-01`), blind Vietnamese brand AI benchmark (`AI-01`), migration to **RDS PostgreSQL Multi-AZ** (~70% infrastructure savings), and expanding into **Amazon Bedrock AgentCore** for autonomous brand investigations.
+  - AWS staging load-test acceptance (`STG-01`), disaster recovery drill (`DR-01`), blind Vietnamese brand AI benchmark (`AI-01`), migration to **RDS PostgreSQL Multi-AZ** (~70% infrastructure savings), and expanding into **Amazon Bedrock AgentCore** for autonomous brand investigations.
 
 ### 6. Budget Estimation
 

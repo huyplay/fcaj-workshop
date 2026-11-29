@@ -42,33 +42,44 @@ Thay vì dừng lại ở thống kê cảm xúc bề nổi, hệ thống áp d�
 
 ### 3. Kiến trúc giải pháp
 
-Hệ thống được thiết kế theo mô hình **Modular Monolith** (ASP.NET Core 10 + EF Core + SQL Server + Hangfire) đóng gói thành container Linux chạy trên **Amazon ECS Fargate** trải đều **2 Availability Zones** trong VPC riêng tư, kết nối tới **Amazon RDS for SQL Server (Multi-AZ)** làm nguồn dữ liệu chuẩn (`system of record`), **Amazon S3** (private bucket) cho ảnh/file bài viết và báo cáo xuất, cùng **Amazon Bedrock** cho xử lý AI thông qua VPC Endpoints riêng tư.
+Hệ thống được thiết kế theo mô hình **Modular Monolith** (ASP.NET Core 10 + EF Core + SQL Server + Hangfire) đóng gói thành cụm container Linux trên **Amazon ECS Fargate** gồm dịch vụ **`web` (`:8080`)**, **`worker` (+ sidecar ONNX `:5192`)** và cặp cổng **`crawl-primary` / `crawl-backup` (`:8091`)** trải đều trong VPC riêng tư, kết nối tới **Amazon RDS for SQL Server** làm nguồn dữ liệu chuẩn (`system of record`), **Amazon S3** (private bucket) cho ảnh/file bài viết và báo cáo xuất, cùng **Amazon Bedrock** cho xử lý AI bảo chứng nguồn gốc.
 
 ![Kiến trúc triển khai AWS 2 AZ của BrandTracker](/images/2-Proposal/brandtracker-aws-architecture.png)
 
-![Luồng ứng dụng, cổng thu thập dự phòng và pipeline bằng chứng BrandTracker](/images/2-Proposal/brandtracker-data-evidence-pipeline.png)
+![Luồng runtime, phễu lọc Pre-AI 5 tầng và pipeline bằng chứng BrandTracker](/images/2-Proposal/brandtracker-data-evidence-pipeline.png)
+
+*Giải thích luồng runtime & dữ liệu 8 bước trên sơ đồ thứ hai:*
+
+1. **Bước 1 (`BrandTracker Web UI → ECS Web :8080`):** Người dùng tương tác qua HTTP/API có cookie xác thực, CSRF token, kiểm tra quota và phân quyền sở hữu Workspace (`C01/C02`).
+2. **Bước 2 (`ECS Web → ECS Worker`):** Yêu cầu thu thập/phân tích được đẩy vào hàng đợi Hangfire SQL để container **ECS Worker** (5 cron jobs định kỳ) xử lý bất đồng bộ.
+3. **Bước 3 (`ECS Worker → Crawl Router / Cloud Map → Crawl Gateways`):** `CrawlGatewayRouter` ưu tiên adapter native, tự động failover qua **AWS Cloud Map** tới **Crawl Primary / Backup (`:8091`)** và kết nối mạng xã hội qua NAT Gateway.
+4. **Bước 4 (`Layers 1–2 Filter → Layer 3 Semantic Dedupe → Layer 4 ONNX Sidecar :5192`):** Dữ liệu thô đi qua **5 tầng lọc Pre-AI (`0 token` trả phí)** gồm lọc spam/nhiễu và loại trừ tên trùng (Layers 1–2), khử trùng ngữ nghĩa `cosine >= 0.93` (Layer 3), và chấm cảm xúc song ngữ + 11 mẫu vấn đề ABSA trên **ONNX INT8 sidecar `127.0.0.1:5192`** (Layer 4).
+5. **Bước 5 (`Layer 4 → Layer 5 Amazon Bedrock`):** Chỉ các cụm phản hồi chất lượng cao mới được gửi lên **Amazon Bedrock** (**Converse API + Bedrock Guardrails + Titan Embeddings V2**) để trích xuất và tổng hợp.
+6. **Bước 6 (`Bedrock ↔ Evidence Lab 2D/3D`):** Người duyệt kiểm tra trích dẫn trên đồ thị **Evidence Lab (2D/3D)**, ghim `EvidenceSpan` và code backend đối chiếu ngược về đúng `ContentVersion` gốc.
+7. **Bước 7 (`Evidence Lab → Native Kanban CRM`):** Đẩy **1-Click** sang **Native Kanban CRM** (*Case → Action → Resolution*).
+8. **Bước 8 (`Persistence & Media`):** Mọi nội dung chuẩn, chỉ số AI và bảng CRM ghi bền vào **RDS SQL Server** (`Canonical Content`, `Derived Store`, `CRM Tables`), còn ảnh/snapshot lưu trên **Amazon S3** riêng tư.
 
 *Dịch vụ AWS sử dụng*
 
-- **Amazon Route 53 & AWS Certificate Manager (ACM):** Định tuyến tên miền và quản lý chứng chỉ TLS/HTTPS (CloudFront dùng chứng chỉ `us-east-1`, ALB dùng chứng chỉ regional `ap-southeast-1`).
-- **Amazon CloudFront & AWS WAF:** Phân phối nội dung tĩnh tốc độ cao, bảo vệ lớp biên khỏi tấn công web phổ biến, đồng thời chuyển tiếp an toàn API/session cookie/CSRF (không cache nội dung cá nhân).
+- **Amazon Route 53 / Cloudflare DNS & AWS Certificate Manager (ACM):** Định tuyến tên miền (`brandtracker.zill.vn`) và quản lý chứng chỉ TLS/HTTPS (CloudFront dùng chứng chỉ `us-east-1`, ALB dùng chứng chỉ regional `ap-southeast-1`).
+- **Amazon CloudFront & AWS WAFv2:** Phân phối nội dung tĩnh tốc độ cao, bảo vệ lớp biên khỏi tấn công web phổ biến, đồng thời chuyển tiếp an toàn API/session cookie/CSRF (không cache `/api` và `/admin`).
 - **Application Load Balancer (ALB):** Tiếp nhận lưu lượng HTTPS ở Public Subnets (2 AZ), kiểm tra sức khỏe `/health/ready` và điều phối tới ECS Fargate tasks qua target type IP.
 - **Amazon VPC, NAT Gateway & VPC Endpoints:** Cách ly hoàn toàn ứng dụng và database trong Private/DB Subnets trải 2 AZ, dùng **S3 Gateway Endpoint** và **Bedrock Runtime Interface Endpoint (PrivateLink)** giữ lưu lượng AWS nội bộ, còn NAT Gateway phục vụ kết nối outbound tới các nền tảng mạng xã hội.
-- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Lưu trữ OCI images theo digest bất biến trên ECR, chạy các dịch vụ API/Hangfire cùng cặp Crawl Gateway (Primary/Backup) không cần quản trị máy chủ EC2, và phân giải DNS nội bộ `brandtracker.internal` qua AWS Cloud Map.
-- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS lưu trữ tập trung hội thoại chuẩn hóa, quyền workspace, CRM, retrieval trace và Hangfire queue với automated backups/PITR. Regional EFS Access Point (UID/GID 1654) chia sẻ Data Protection keyring đồng bộ giữa các API replica.
-- **Amazon S3:** Lưu trữ riêng tư (Block Public Access) cho ảnh/tệp đính kèm bài viết, payload nén, báo cáo JSON/CSV/PDF và log kiểm toán.
-- **Amazon Bedrock:** Cung cấp tầng suy luận LLM qua **Converse API** (phân tầng model Claude Haiku / Sonnet) phục vụ trích xuất vấn đề, kiểm tra trích dẫn và tổng hợp khuyến nghị.
-- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Tách bạch execution role, task role (dùng ECS Container Credentials tạm thời), migration principal và GitHub Actions OIDC deploy role, mã hóa và tiêm thông tin bí mật tập trung, đồng thời ghi vết kiểm toán toàn bộ control plane.
+- **Amazon ECS (Fargate), Amazon ECR & AWS Cloud Map:** Lưu trữ 4 OCI images (`web`, `worker`, `sentiment`, `crawl-gateway`) theo SHA-256 digest bất biến trên ECR, chạy các dịch vụ Web, Worker (+ sidecar ONNX `:5192`) và cặp Crawl Gateway (Primary/Backup `:8091`) không cần quản trị EC2, đồng thời phân giải DNS nội bộ `brandtracker.internal` qua AWS Cloud Map.
+- **Amazon RDS for SQL Server (Multi-AZ) & Amazon EFS:** RDS lưu trữ tập trung hội thoại chuẩn hóa, quyền workspace, CRM, retrieval trace và Hangfire queue với automated backups/PITR. Regional EFS Access Point (UID/GID 1654) chia sẻ Data Protection keyring đồng bộ giữa các API/Worker replica.
+- **Amazon S3:** Lưu trữ riêng tư (Block Public Access) cho ảnh/tệp đính kèm bài viết, payload nén, snapshot báo cáo và log kiểm toán.
+- **Amazon Bedrock:** Cung cấp tầng suy luận LLM (**Converse API**, **Bedrock Guardrails** và **Amazon Titan Embeddings V2**) với phân tầng model để trích xuất vấn đề, kiểm tra trích dẫn và tổng hợp khuyến nghị.
+- **AWS IAM, Secrets Manager, KMS & CloudTrail:** Tách bạch execution role, task role (dùng ECS Container Credentials tạm thời), migration principal và GitHub Actions OIDC deploy role, mã hóa 4 secret tập trung qua KMS CMK, đồng thời ghi vết kiểm toán toàn bộ control plane.
 - **Amazon CloudWatch, Amazon SNS, AWS Budgets & CloudFormation:** Thu gom log/metrics/alarm, gửi cảnh báo vận hành qua SNS, theo dõi ngân sách qua Budgets và quản trị toàn bộ hạ tầng bằng Infrastructure as Code (`infra/aws/cloudformation-commercial.yaml`).
 
 *Thiết kế thành phần*
 
-- **Giao diện Web & Quản trị (Presentation Layer):** Ứng dụng 5 phân hệ hợp nhất (*Thương hiệu → Theo dõi & thu thập → Phản hồi → Phân tích → Vấn đề & hành động*), **Evidence Data Lab 2D/WebGL 3D** và **Admin Dashboard** (11 trang B2B xây dựng bằng React 19 + Twenty UI 2.56.0).
-- **Tầng Điều phối & Bảo mật API (`TopProblem.Api`):** Xác thực session/cookie, bảo vệ CSRF, kiểm soát hạn mức quota, idempotency key, phân quyền **Workspace C01/C02** và hàng đợi nền Hangfire SQL.
-- **Tầng Thu thập & Dự phòng (`SourceCollector`, `ThreadCollector`, `CrawlGatewayRouter`):** Kết hợp adapter native 5 mạng xã hội với cổng HTTP/process dự phòng (**Agent Reach** & **Public Crawl**), bảo vệ bằng `CrawlExecutionLease`, `SourceGovernor` cooldown và `Fenced Crawl Recovery`.
-- **Tầng Lưu trữ Dữ liệu (`ProblemDbContext`, `ContentStore`, `ArtifactStorage`):** SQL Server giữ dữ liệu chuẩn hóa, phiên bản nội dung (`ContentVersions`), quyền và CRM, còn S3 đảm nhận lưu trữ tệp tin và đối soát vòng đời xóa/suppression đồng bộ.
-- **Tầng Phân tích AI & Đánh giá (`EvidenceFirstExtraction`, `ResearchSynthesisProvider`, `SqlExactVectorStore`):** Tìm kiếm lai lexical + vector, trích xuất theo JSON schema, xác thực trích dẫn nguyên văn bằng mã nguồn, chống prompt injection và ghi `Provider Call Journal`.
-- **Tầng CRM Native (`CrmService`, `CrmIntakes`):** Quản lý vòng đời *Brand → Case → Action → Evidence → Activity → Resolution* có kiểm soát phiên bản (`revision`), tự động ẩn trích dẫn nếu nguồn gốc bị sửa/xóa/thu hồi quyền.
+- **Giao diện Web & Quản trị (Presentation Layer):** Ứng dụng 5 phân hệ hợp nhất (*Thương hiệu → Theo dõi & thu thập → Phản hồi → Phân tích → Vấn đề & hành động*), **Evidence Data Lab 2D/WebGL 3D**, **Native Kanban CRM** và **Admin Service Hub** (React 19 + Twenty UI 2.56.0 + màn hình giám sát 15 dịch vụ AWS).
+- **Tầng Điều phối & Bảo mật API (`ECS Web :8080` / `TopProblem.Api`):** Xác thực session/cookie, bảo vệ CSRF, kiểm soát hạn mức quota, idempotency key và phân quyền **Workspace C01/C02**.
+- **Tầng Thu thập & Dự phòng (`ECS Worker` + `CrawlGatewayRouter` + `Crawl Primary/Backup :8091`):** Hàng đợi nền Hangfire SQL (5 cron schedules) kết hợp adapter native và cặp cổng HTTP dự phòng phân giải qua **AWS Cloud Map**, bảo vệ bằng `CrawlExecutionLease`, `SourceGovernor` cooldown và `Fenced Crawl Recovery`.
+- **Tầng Lọc Pre-AI 5 Lớp & Sidecar ONNX (`Layers 1–4`):** Chạy tuần tự **SignalFilter & Brand Exclusions (L1–L2)** → **Semantic Deduplication `cosine >= 0.93` (L3)** → **Local ONNX INT8 Sentiment Sidecar `127.0.0.1:5192`** chấm cảm xúc 2 cực và **11 mẫu vấn đề ABSA** (L4) giúp cắt nhiễu ở mức `0 token` trả phí.
+- **Tầng Phân tích AI có Bằng chứng (`Layer 5 · Amazon Bedrock`):** Gọi **Bedrock Converse API + Guardrails + Titan Embeddings V2**, trích xuất theo JSON schema, đối chiếu ngược từng `EvidenceSpan` về `ContentVersion` trong SQL Server và ghi `Provider Call Journal`.
+- **Tầng Lưu trữ & CRM Native (`RDS SQL Server` + `Amazon S3` + `CrmService`):** SQL Server lưu 3 nhóm dữ liệu chuẩn (`Canonical Content`, `Derived Store`, `CRM Tables`), còn S3 quản lý media/snapshots. Luồng CRM kiểm soát vòng đời *Case → Action → Resolution* và tự ẩn trích dẫn nếu nguồn gốc bị sửa/xóa/thu hồi quyền.
 
 ### 4. Triển khai kỹ thuật
 
@@ -79,14 +90,14 @@ Dự án được triển khai bài bản qua 4 giai đoạn xuyên suốt kỳ 
 1. **Giai đoạn 1 — Nghiên cứu học thuật, chốt kiến trúc & dựng MVP (Tuần 1–4):** Học nền tảng AWS (IAM, VPC, EC2, S3, RDS, Docker/ECS), tham chiếu GummySearch & 5 bài báo nghiên cứu (CHI 2026, ACL Findings 2026, ACM TOIS 2026...), chốt **10 ADR** và dựng hoàn chỉnh MVP crawler 5 mạng xã hội, xử lý tiếng Việt/teencode, chỉ mục ngữ nghĩa (307/307 nội dung) kèm bộ đo Recall/nDCG.
 2. **Giai đoạn 2 — Mở rộng tính năng doanh nghiệp, CRM Native & Data Lab 3D (Tuần 5–8):** Xây dựng Topic Follow, AI Reuse, bộ đánh giá chất lượng tiếng Việt (62 Python tests), tái cấu trúc thương hiệu **BrandTracker**, triển khai **CRM Native**, **Brand Identity + Collection Snapshot**, phân quyền **Workspace C01/C02a/C02b**, **Evidence Data Lab 2D/WebGL 3D** và **Source Governor** (đạt 792 .NET/SQL tests).
 3. **Giai đoạn 3 — Hoàn thiện vận hành, kiến trúc AWS 2 AZ & luồng CRM Intake (Tuần 9–10):** Di chuyển Admin sang React 19 + Twenty UI 2.56, triển khai **Fenced Crawl Recovery**, **Comment Quality Scoring**, tích hợp **Agent Reach v1.6.1** & **Public Crawl**, khép kín luồng **Reviewed Feedback → CRM Intake** (961 tests), thiết kế bộ sơ đồ AWS 2 AZ, kiến trúc SQL/S3 và dự toán chi phí AWS + Amazon Bedrock.
-4. **Giai đoạn 4 — Thương mại hóa, AWS IaC/CI-CD & Audit phát hành (Tuần 11–12):** Hoàn thiện gói nâng cấp thương mại (`feat/commercial-v1`), **AWS CloudFormation** (đạt 0 lỗi `cfn-lint` cho `ap-southeast-1`), script rollout/rollback ECS Fargate (`scripts/ecs_rollout.py`), hỗ trợ **AWS Container Credentials (ECS Task Role)**, chạy Audit phát hành đạt **974/974 .NET/SQL Release tests (0 skip)** + canary end-to-end, và hoàn thiện tài liệu Workshop triển khai.
+4. **Giai đoạn 4 — Thương mại hóa, AWS IaC/CI-CD, ONNX Sidecar & Deploy Staging (Tuần 11–12):** Hoàn thiện gói nâng cấp thương mại (`feat/commercial-v1`), bổ sung **Local ONNX INT8 Sentiment Sidecar (`127.0.0.1:5192`) + 11 mẫu vấn đề ABSA**, **AWS CloudFormation** (đạt 0 lỗi `cfn-lint` cho `ap-southeast-1`), script rollout/rollback ECS Fargate (`scripts/ecs_rollout.py`) đẩy 4 ECR images, triển khai live thành công stack `brandtracker-staging` (4/4 ECS services + RDS SQL + EFS + ACM `ISSUED` + Bedrock Converse/Guardrails), đạt **974/974 .NET/SQL Release tests (0 skip)** và hoàn thiện tài liệu Workshop triển khai.
 
 *Yêu cầu kỹ thuật*
 
-- **Backend & Database:** .NET SDK 10, ASP.NET Core Minimal API, Entity Framework Core (43 migrations, 75 bảng), SQL Server 2019/2022 (hoặc RDS SQL Server), Hangfire SQL storage.
-- **Frontend & UI Testing:** HTML/CSS/Vanilla JS, D3/ECharts/WebGL 3D (Evidence Lab), React 19 + TypeScript + `twenty-ui` 2.56 + esbuild (Admin Dashboard), Playwright Chromium (42 Node UI tests).
-- **AI, Search & Crawler:** Pipeline chuẩn hóa tiếng Việt/teencode, tìm kiếm lai Full-Text + Exact Vector (RRF), bộ đánh giá Python (62 tests), adapter đa nền tảng & Python venv cô lập cho Agent Reach / crawl SDKs, tầng tích hợp Amazon Bedrock Converse API.
-- **Cloud & DevOps:** Docker multi-stage (web/worker/gateway images), AWS CloudFormation (`cfn-lint`), GitHub Actions + OIDC, script triển khai ECS Fargate pin digest bất biến & chạy migration `--migrate` tách biệt, AWS SDK Container Credentials.
+- **Backend & Database:** .NET SDK 10, ASP.NET Core Minimal API, Entity Framework Core (43 migrations, 75 bảng), SQL Server 2019/2022 (hoặc RDS SQL Server + chứng chỉ `global-bundle.pem`), Hangfire SQL storage.
+- **Frontend & UI Testing:** HTML/CSS/Vanilla JS, D3/ECharts/WebGL 3D (Evidence Lab), React 19 + TypeScript + `twenty-ui` 2.56 + esbuild (Admin Dashboard & 15-service AWS Service Hub), Playwright Chromium (42 Node UI tests).
+- **AI, Search & Crawler:** Phễu Pre-AI 5 tầng (`SignalFilter`, `Identity Exclusions`, `Cosine >= 0.93 Dedupe`, **Local ONNX INT8 Sidecar `:5192`**, **Amazon Bedrock Converse + Guardrails + Titan Embeddings V2**), bộ đánh giá Python (62 tests), adapter đa nền tảng & cụm Crawl Gateway (`crawl-primary` / `crawl-backup` `:8091`).
+- **Cloud & DevOps:** 4 Dockerfile multi-stage (`web`, `worker`, `sentiment`, `crawl-gateway`), AWS CloudFormation (`cfn-lint`), GitHub Actions + OIDC, script triển khai ECS Fargate pin digest bất biến & chạy migration `--migrate` tách biệt, AWS SDK Container Credentials.
 
 ### 5. Lộ trình & Mốc triển khai
 
@@ -98,9 +109,9 @@ Dự án được triển khai bài bản qua 4 giai đoạn xuyên suốt kỳ 
   - Tái cấu trúc **BrandTracker**, bàn giao CRM Native, Brand Identity, Workspace Isolation (C01/C02), Evidence Data Lab 2D/3D và Source Governor (792 .NET/SQL tests pass).
 - **Tháng 3 (Tuần 9–12 · 09/11 – 14/12/2026):**
   - Hoàn thành Admin Twenty UI (React 19), Crawl Recovery, tham dự Workshop Strands Agents & Bedrock AgentCore (14/11).
-  - Tích hợp Agent Reach/Public Crawl, khép kín luồng Reviewed Feedback → CRM (961 tests), hoàn thiện sơ đồ AWS 2 AZ + dự toán Bedrock/S3, sửa dứt điểm lỗi P0/P1 CloudFormation (`cfn-lint` 0 lỗi), ECS Rollout & IAM Task Role, đạt **974/974 tests** (27/11) và hoàn tất Workshop/báo cáo cuối kỳ OJT.
+  - Tích hợp Agent Reach/Public Crawl, khép kín luồng Reviewed Feedback → CRM (961 tests), hoàn thiện sơ đồ AWS 2 AZ + dự toán Bedrock/S3, sửa dứt điểm lỗi P0/P1 CloudFormation (`cfn-lint` 0 lỗi), tách `ECS Web`/`ECS Worker` + sidecar ONNX INT8 (`:5192`), triển khai staging thực tế `brandtracker-staging` (`4/4` ECS services, ACM `ISSUED`), đạt **974/974 tests** (27/11) và hoàn tất Workshop/báo cáo cuối kỳ OJT.
 - **Sau triển khai (Giai đoạn mở rộng):**
-  - Nghiệm thu môi trường AWS staging (`STG-01`), diễn tập phục hồi thảm họa (`DR-01`), đánh giá mù chất lượng AI trên bộ nhãn chuẩn tiếng Việt (`AI-01`), mở rộng sang **RDS PostgreSQL Multi-AZ** để tối ưu ~70% chi phí hạ tầng và tích hợp **Amazon Bedrock AgentCore** cho tác vụ điều tra thương hiệu tự động.
+  - Nghiệm thu vận hành tải thực tế AWS staging (`STG-01`), diễn tập phục hồi thảm họa (`DR-01`), đánh giá mù chất lượng AI trên bộ nhãn chuẩn tiếng Việt (`AI-01`), mở rộng sang **RDS PostgreSQL Multi-AZ** để tối ưu ~70% chi phí hạ tầng và tích hợp **Amazon Bedrock AgentCore** cho tác vụ điều tra thương hiệu tự động.
 
 ### 6. Ước tính ngân sách
 
