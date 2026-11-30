@@ -10,16 +10,18 @@ pre: " <b> 5. </b> "
 
 Workshop kỹ thuật này hướng dẫn chi tiết toàn bộ quy trình thiết kế, đóng gói container, triển khai hạ tầng dưới dạng mã (IaC) bằng **AWS CloudFormation**, vận hành **Amazon ECS Fargate** (Web, Worker + Sidecar ONNX INT8, Crawl Primary/Backup), kết nối **Amazon RDS for SQL Server**, **Amazon S3**, **Amazon EFS**, **Amazon Bedrock**, giám sát bằng **CloudWatch / SNS / AWS Budgets / CloudTrail** và tự động hóa phát hành không gián đoạn qua **GitHub Actions OIDC** cho dự án **BrandTracker** tại region Singapore (`ap-southeast-1`).
 
-### Nội dung Workshop (7 phần theo chuẩn FCAJ)
+### Nội dung Workshop (9 phần theo chuẩn FCAJ)
 
 1. **[5.1. Tổng quan về Workshop (Overview)](5.1-overview/)** — Bài toán thực tế, mục tiêu kỹ thuật, phạm vi 15 dịch vụ AWS và thành phần sản phẩm **BrandTracker**.
-2. **[5.2. Điều kiện tiên quyết (Prerequisite)](5.2-prerequisite/)** — Yêu cầu tài khoản AWS (`ap-southeast-1`), tên miền/Cloudflare DNS (`zill.vn`), công cụ cục bộ (AWS CLI v2, Docker Desktop, .NET 10, Python, `cfn-lint`), chính sách quyền IAM tối thiểu và kích hoạt Amazon Bedrock / SES.
-3. **[5.3. Kiến trúc chi tiết & Luồng dữ liệu (Architecture & Data Flow)](5.3-architecture/)** — Phân tích mạng VPC 2 AZ (`10.20.0.0/16`), ranh giới bảo mật SG/KMS/Secrets Manager/EFS, luồng thu thập đa cổng → phễu lọc 5 tầng Pre-AI (ONNX INT8 0 token) → Amazon Bedrock Converse → Native CRM, và luồng CI/CD + Backup/DR.
+2. **[5.2. Điều kiện tiên quyết (Prerequisite)](5.2-prerequisite/)** — Yêu cầu tài khoản AWS (`ap-southeast-1`), tên miền/Cloudflare DNS (`zill.vn`), công cụ cục bộ (AWS CLI v2, Docker Desktop, .NET 10, Python, `cfn-lint`), phân tách IAM Least Privilege (`EcsTaskRole` vs Deployer) và kích hoạt Amazon Bedrock / SES.
+3. **[5.3. Kiến trúc chi tiết, Lựa chọn dịch vụ & Luồng dữ liệu (Architecture & Rationale)](5.3-architecture/)** — Phân tích mạng VPC 2 AZ (`10.20.0.0/16`), ranh giới bảo mật, luồng thu thập đa cổng → phễu lọc 5 tầng Pre-AI (ONNX INT8 0 token) → Amazon Bedrock Converse → Native CRM, căn cứ lựa chọn dịch vụ & độ tin cậy.
 4. **[5.4. Các bước triển khai thực hành (Step-by-Step Lab Guide)](5.4-implementation/)**
    - **[5.4.1. Chứng chỉ SSL ACM, Amazon Bedrock/SES & 4 Amazon ECR Images](5.4-implementation/5.4.1-ecr-acm-bedrock/)**
    - **[5.4.2. Kiểm định cfn-lint & Triển khai Stack CloudFormation 2 AZ](5.4-implementation/5.4.2-cloudformation-stack/)**
    - **[5.4.3. Migration SQL Server (`--migrate`), Bootstrap Admin & Mở lưu lượng ECS](5.4-implementation/5.4.3-migration-bootstrap/)**
    - **[5.4.4. Cấu hình Cloudflare DNS/Proxy, Admin Cloud Hub (`/admin/cloud`) & GitHub OIDC](5.4-implementation/5.4.4-dns-adminhub-cicd/)**
-5. **[5.5. Kiểm thử & Đo lường (Testing & Validation)](5.5-testing-validation/)** — Kiểm tra ALB Target Health, `/health/ready`, CloudWatch Logs & Alarms, SNS & AWS Budgets, Bedrock Live Probe, 5-Layer Simulator và bộ kiểm thử tự động (.NET/SQL, Node UI, Python Evaluation, ECS Rollout).
-6. **[5.6. Dọn dẹp tài nguyên (Clean-up)](5.6-cleanup/)** — Quy trình thu hồi hạ tầng đúng thứ tự tránh lỗi phụ thuộc (scale ECS về 0, làm rỗng S3, xóa CloudFormation stack & snapshot/EFS giữ lại, xóa ECR, DNS và ACM).
+5. **[5.5. Kiểm thử & Đo lường (Testing, API cURL & Error Validation)](5.5-testing-validation/)** — Kiểm tra ALB Target Health, API `cURL` (`200` / `401` / `400` / `429`), xác thực DB RDS, CloudWatch Logs & Alarms, SNS & AWS Budgets, Bedrock Live Probe, 5-Layer Simulator và bộ kiểm thử tự động.
+6. **[5.6. Dọn dẹp tài nguyên (Clean-up)](5.6-cleanup/)** — Quy trình thu hồi hạ tầng đúng thứ tự tránh lỗi phụ thuộc (làm rỗng S3, xóa CloudFormation stack & snapshot/EFS/KMS giữ lại, xóa ECR, DNS, ACM và hậu kiểm Elastic IP / Log Groups).
 7. **[5.7. Minh chứng sản phẩm chạy thực tế (Demo & Live Evidence)](5.7-demo-evidence/)** — Danh mục tài nguyên thực tế đã triển khai (`brandtracker-staging`), kết quả kiểm tra sức khỏe ALB/ECS, kho mã nguồn, liên kết demo & bộ ảnh chụp màn hình sản phẩm.
+8. **[5.8. Dự toán & Tối ưu chi phí (AWS Pricing Calculator & FinOps)](5.8-cost-optimization/)** — Bộ thông số chuẩn nhập vào `calculator.aws`, đối chiếu Cost Explorer thực tế (`$4,4013` Gross / Net `$0,00` qua Free Tier Credit), bảng `$30 / $85 / $330` và 6 chiến lược tối ưu (Pre-AI 0-token, S3 Lifecycle 90d/365d, S3 VPC Endpoint, lộ trình PostgreSQL).
+9. **[5.9. Xử lý sự cố, Bài học & Định hướng (Troubleshooting & Future Work)](5.9-troubleshooting-future/)** — Nhật ký 7 lỗi thực tế đã khắc phục (`Cohere Embed v3`, RDS Global CA SSL, ECS Exec, `ecs_rollout.py`, `cfn-lint`, SES/Hangfire/Topic Follow), bài học kinh nghiệm và lộ trình mở rộng tương lai.
