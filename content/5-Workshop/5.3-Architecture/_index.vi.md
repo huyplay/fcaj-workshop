@@ -48,7 +48,7 @@ Hệ thống tách biệt luồng tương tác nhanh của người dùng trên 
    - **Tầng 3 (Semantic Deduplication):** Gom nhóm các bình luận gần trùng ngữ nghĩa (`cosine >= 0.93`) để tránh đốt token lặp lại.
    - **Tầng 4 (Local ONNX INT8 Sentiment Sidecar `127.0.0.1:5192`):** Chấm cảm xúc 2 cực tính (`Vietnamese-Sentiment-visobert` + `twitter-roberta`) kèm phát hiện câu khen-chê đan xen (`Mixed`) và **11 mẫu vấn đề ABSA (`PostIssueDiagnostics`)** + **Playbook 3 giai đoạn**.
 3. **Tổng hợp AI có Bằng chứng trên Amazon Bedrock (`Tầng 5`):**
-   - Chỉ những ứng viên chất lượng cao (hoặc tập snapshot đã được người duyệt ghim trên **Evidence Data Lab 2D/3D**) mới được gửi sang **Amazon Bedrock Converse API** (xác thực qua `EcsTaskRole` — không dùng static API key) kèm **Bedrock Guardrails** và **Titan Embeddings V2**.
+   - Chỉ những ứng viên chất lượng cao (hoặc tập snapshot đã được người duyệt ghim trên **Evidence Data Lab 2D/3D**) mới được gửi sang **Amazon Bedrock Converse API (`global.anthropic.claude-sonnet-4-6`)** (xác thực qua `EcsTaskRole` — không dùng static API key) kèm **Bedrock Guardrails** và **`Cohere Embed Multilingual v3` (`cohere.embed-multilingual-v3`)** tại `ap-southeast-1`.
    - Code backend đối chiếu ngược từng `EvidenceSpan` về đúng phiên bản `ContentVersion` gốc trong SQL Server trước khi hiển thị.
 4. **Chuyển hóa thành hành động trên Native CRM:**
    - Người dùng bấm **1-Click "Chuyển vào CRM"** để tạo hoặc ghép `Case`, `Action`, `Evidence` và theo dõi tiến độ xử lý trên **Kanban 4 cột** (`Mới`, `Đang xử lý`, `Chờ phản hồi`, `Đã giải quyết`).

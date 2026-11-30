@@ -48,7 +48,7 @@ Interactive HTTP requests run on `web` (`Jobs__Enabled=false`), while scheduled 
    - **Layer 3 (Semantic Deduplication):** Clusters near-duplicate comments (`cosine >= 0.93`) before LLM processing.
    - **Layer 4 (Local ONNX INT8 Sentiment Sidecar `127.0.0.1:5192`):** Scores two-polarity sentiment (`Vietnamese-Sentiment-visobert` + `twitter-roberta`), detects mixed praise/complaint clauses, and classifies **11 ABSA issue archetypes (`PostIssueDiagnostics`)** with **3-Horizon Playbooks**.
 3. **Evidence-Grounded AI Synthesis on Amazon Bedrock (`Layer 5`):**
-   - High-priority candidates (or human-pinned snapshots from the **2D/3D Evidence Data Lab**) are processed through **Amazon Bedrock Converse API** (authenticated via `EcsTaskRole` — zero static keys), **Bedrock Guardrails**, and **Amazon Titan Embeddings V2**.
+   - High-priority candidates (or human-pinned snapshots from the **2D/3D Evidence Data Lab**) are processed through **Amazon Bedrock Converse API (`global.anthropic.claude-sonnet-4-6`)** (authenticated via `EcsTaskRole` — zero static keys), **Bedrock Guardrails**, and **`Cohere Embed Multilingual v3` (`cohere.embed-multilingual-v3`)** in `ap-southeast-1`.
    - Backend code validates every `EvidenceSpan` back to its canonical `ContentVersion` in SQL Server before surfacing findings.
 4. **Actionable Native CRM Handoff:**
    - Operators promote findings via **1-Click "Move to CRM"** into owner-scoped `Case`, `Action`, and `Evidence` records tracked on a **4-stage Kanban board** (`New`, `In Progress`, `Waiting Feedback`, `Resolved`).

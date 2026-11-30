@@ -68,7 +68,7 @@ aws elbv2 describe-target-health --target-group-arn $TG_ARN --region $env:AWS_RE
 
 ### 3. Live AI Probe & 5-Layer Simulator Validation in Admin Portal (`/admin`)
 
-- **Bedrock Live Probe (0 user quota deducted):** Inside `/admin/system-config`, running **Live Probe** confirms both **Amazon Bedrock Converse** (`ap-southeast-1`, sample latency `520 ms`) and **Amazon Titan Text Embeddings V2** (`512-dim`, sample latency `185 ms`) authenticated via **IAM Task Role / AWS Credentials**:
+- **Bedrock Live Probe (0 user quota deducted):** Inside `/admin/system-config`, running **Live Probe** confirms **Amazon Bedrock Converse** (`ap-southeast-1`, sample latency `520 ms`) and Vector Embedding (`185 ms`) authenticated via **IAM Task Role / AWS Credentials**. *(The Admin UI screenshot below captures the earlier `Amazon Titan Text Embeddings V2` `512-dim` test probe, whereas the live Singapore `brandtracker-staging` deployment runs `global.anthropic.claude-sonnet-4-6` and `cohere.embed-multilingual-v3` since Titan v2 is unavailable in `ap-southeast-1`)*:
 
 ![Live Probe for Amazon Bedrock Converse & Titan Embeddings V2](/images/5-Workshop/evidence/bedrock-live-probe.png)
 

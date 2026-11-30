@@ -68,7 +68,7 @@ aws elbv2 describe-target-health --target-group-arn $TG_ARN --region $env:AWS_RE
 
 ### 3. Kiểm chứng Trực tiếp AI & Phễu 5 Tầng trong Admin Portal (`/admin`)
 
-- **Bedrock Live Probe (0 trừ hạn mức khách hàng):** Trong `/admin/system-config`, bấm **Kiểm tra kết nối trực tiếp** xác minh kết nối **Amazon Bedrock Converse** (`ap-southeast-1`, độ trễ đo mẫu `520 ms`) và **Amazon Titan Text Embeddings V2** (`512 chiều`, độ trễ đo mẫu `185 ms`) qua **IAM Task Role / AWS Credentials**:
+- **Bedrock Live Probe (0 trừ hạn mức khách hàng):** Trong `/admin/system-config`, bấm **Kiểm tra kết nối trực tiếp** xác minh kết nối **Amazon Bedrock Converse** (`ap-southeast-1`, độ trễ đo mẫu `520 ms`) và Vector Embedding (`185 ms`) qua **IAM Task Role / AWS Credentials**. *(Ảnh chụp bên dưới ghi nhận lượt Live Probe cấu hình thử nghiệm ban đầu với `Amazon Titan Text Embeddings V2` `512 chiều`, còn trên stack `brandtracker-staging` triển khai thực tế tại Singapore sử dụng `global.anthropic.claude-sonnet-4-6` và `cohere.embed-multilingual-v3` do Titan v2 chưa hỗ trợ tại `ap-southeast-1`)*:
 
 ![Kiểm tra kết nối trực tiếp Amazon Bedrock Converse & Titan Embeddings V2](/images/5-Workshop/evidence/bedrock-live-probe.png)
 
