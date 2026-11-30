@@ -8,9 +8,9 @@ pre: " <b> 1. </b> "
 
 During my OJT internship at **First Cloud AI Journey (FCAJ)** from **09/14/2026 to 12/14/2026**, I followed the **Cloud / AI / DevOps / Data** track and served as **Team Leader & Full-stack Engineer** for team **StartUp** (3 members: **Truong Dan Huy** – Leader / Full-stack, **Vuong Quoc Khanh** – Frontend, **Nguyen Huu Huy Hoang** – AI).
 
-This worklog documents my weekly learning progress, AWS hands-on labs, participation in AWS/FCAJ community events, and the end-to-end engineering journey of **BrandTracker** — a platform that helps businesses monitor and improve their brands and products from social media conversations (Facebook, TikTok, Reddit, Threads, YouTube) through multi-layer filtering, evidence-grounded AI problem extraction and recommendations, and an integrated Issue – Action – Resolution CRM workflow — covering the **first 11 weeks of the internship** (09/14/2026 – 11/27/2026).
+This worklog documents my weekly learning progress, AWS hands-on labs, participation in AWS/FCAJ community events, and the end-to-end engineering journey of **BrandTracker** — a platform that helps businesses monitor and improve their brands and products from social media conversations (Facebook, TikTok, Reddit, Threads, YouTube) through multi-layer filtering, evidence-grounded AI problem extraction and recommendations, and an integrated Issue – Action – Resolution CRM workflow — across **12 weeks of the internship** (09/14/2026 – 11/30/2026).
 
-### 11-Week Overview:
+### 12-Week Overview:
 
 **Week 1 (09/14 – 09/18/2026):** [FCAJ onboarding, forming team StartUp, and AWS fundamentals (IAM, EC2, CLI, Billing)](1.1-week1/)
 
@@ -33,3 +33,5 @@ This worklog documents my weekly learning progress, AWS hands-on labs, participa
 **Week 10 (11/16 – 11/20/2026):** [Agent Reach & Public Crawl integration, 2-AZ AWS Architecture + S3 + Bedrock cost modeling & Reviewed Feedback → CRM intake](1.10-week10/)
 
 **Week 11 (11/23 – 11/29/2026):** [Commercial Platform upgrade, Release Audit (974/974 tests), Metronic + ONNX + Bedrock & Live AWS Deployment (`brandtracker-staging`)](1.11-week11/)
+
+**Week 12 (11/30/2026 – Present):** [Post-deploy fixes (SES v2, Topic Follow, Admin Billing, Direct URLs), 1,033/1,033 SQL tests & Auto-Deploy CI/CD OIDC](1.12-week12/)

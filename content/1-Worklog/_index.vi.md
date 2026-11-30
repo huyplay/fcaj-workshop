@@ -8,9 +8,9 @@ pre: " <b> 1. </b> "
 
 Trong kỳ thực tập OJT tại **First Cloud AI Journey (FCAJ)** từ **14/09/2026 đến 14/12/2026**, mình theo định hướng **Cloud / AI / DevOps / Data** và đảm nhận vai trò **Leader – Full-stack** của nhóm **StartUp** (3 thành viên: **Trương Đan Huy** – Leader / Full-stack, **Vương Quốc Khánh** – Frontend, **Nguyễn Hữu Huy Hoàng** – AI).
 
-Nhật ký công việc dưới đây ghi lại chi tiết tiến độ học tập, thực hành AWS, tham dự các sự kiện cộng đồng AWS/FCAJ và quá trình xây dựng dự án **BrandTracker** — nền tảng hỗ trợ doanh nghiệp theo dõi và cải thiện thương hiệu, sản phẩm từ các cuộc hội thoại mạng xã hội (Facebook, TikTok, Reddit, Threads, YouTube) thông qua thu thập đa tầng, lọc & gán nhãn bằng chứng, phân tích AI kèm dẫn chứng gốc và tích hợp quy trình quản lý vấn đề – hành động – kết quả xử lý (CRM) — trong **11 tuần thực tập đầu tiên** (14/09/2026 – 27/11/2026).
+Nhật ký công việc dưới đây ghi lại chi tiết tiến độ học tập, thực hành AWS, tham dự các sự kiện cộng đồng AWS/FCAJ và quá trình xây dựng dự án **BrandTracker** — nền tảng hỗ trợ doanh nghiệp theo dõi và cải thiện thương hiệu, sản phẩm từ các cuộc hội thoại mạng xã hội (Facebook, TikTok, Reddit, Threads, YouTube) thông qua thu thập đa tầng, lọc & gán nhãn bằng chứng, phân tích AI kèm dẫn chứng gốc và tích hợp quy trình quản lý vấn đề – hành động – kết quả xử lý (CRM) — xuyên suốt **12 tuần thực tập** (14/09/2026 – 30/11/2026).
 
-### Tổng quan tiến độ 11 tuần:
+### Tổng quan tiến độ 12 tuần:
 
 **Tuần 1 (14/09 – 18/09/2026):** [Làm quen môi trường FCAJ, thành lập nhóm StartUp và học nền tảng AWS (IAM, EC2, CLI, Billing)](1.1-week1/)
 
@@ -33,3 +33,5 @@ Nhật ký công việc dưới đây ghi lại chi tiết tiến độ học t�
 **Tuần 10 (16/11 – 20/11/2026):** [Tích hợp Agent Reach & Public Crawl, thiết kế kiến trúc AWS 2 AZ + S3 + dự toán Bedrock & nối luồng Phản hồi sang CRM](1.10-week10/)
 
 **Tuần 11 (23/11 – 29/11/2026):** [Nâng cấp Commercial Platform, Audit phát hành (974/974 tests), hoàn thiện Metronic + ONNX + Bedrock & Deploy thành công lên AWS (`brandtracker-staging`)](1.11-week11/)
+
+**Tuần 12 (30/11/2026 – hiện tại):** [Xử lý lỗi hậu triển khai (SES v2, Topic Follow, Admin Billing, Thu thập URL), kiểm thử 1.033/1.033 SQL tests & Auto-Deploy CI/CD OIDC](1.12-week12/)
